@@ -31,7 +31,7 @@
       btn: btn,
       box: li.querySelector('.pas__box'),
       title: li.querySelector('.pas__title'),
-      extra: document.getElementById(btn.getAttribute('aria-controls')),
+      extra: btn && btn.getAttribute('aria-controls') ? document.getElementById(btn.getAttribute('aria-controls')) : null, // opcional
       piece: piece,
       hit: hit,
       anchor: document.getElementById(li.getAttribute('data-anchor')),
@@ -39,7 +39,7 @@
       left: li.getAttribute('data-side') === 'left'
     };
   }).filter(function (m) {
-    return m.btn && m.box && m.title && m.extra && m.piece && m.anchor;
+    return m.btn && m.box && m.title && m.piece && m.anchor;
   });
 
   if (!items.length) return;
@@ -68,8 +68,10 @@
     items.forEach(function (m, i) {
       var on = i === cur;
       m.li.classList.toggle('is-active', on);
-      m.btn.setAttribute('aria-expanded', on ? 'true' : 'false');
-      m.extra.hidden = !on;
+      if (m.extra) {
+        m.btn.setAttribute('aria-expanded', on ? 'true' : 'false');
+        m.extra.hidden = !on;
+      }
       m.piece.classList.toggle('is-active', on);
       if (m.wire) m.wire.classList.toggle('is-active', on);
     });
