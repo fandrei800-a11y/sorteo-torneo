@@ -74,6 +74,10 @@
       </div>
 
       <button type="button" class="btn btn-draw" id="draw-btn">Sortear siguiente premio</button>
+      <div class="draw-modes" role="group" aria-label="Otras formas de sortear">
+        <button type="button" class="btn btn-ghost" id="draw-all-btn" title="Sortea seguidos todos los premios que quedan, cada uno para una persona distinta">Sortear todos en bloque</button>
+        <button type="button" class="btn btn-ghost" id="draw-lot-btn" title="Un único ganador se lleva todos los premios que quedan">Lote completo a 1 ganador</button>
+      </div>
 
       <ol class="prize-list" id="prize-list"></ol>
     </section>
@@ -81,7 +85,7 @@
 
   <footer class="app-footer">
     <button type="button" class="btn btn-danger-ghost" id="reset-all-btn">Borrar todo</button>
-    <span>Los datos se guardan en este navegador.</span>
+    <span>Los datos se guardan en este navegador y se comparten con el <a href="index.html#participar">registro de participantes</a>.</span>
   </footer>
 
   <template id="player-tpl">
@@ -108,6 +112,7 @@
     </li>
   </template>
 
+  <script src="js/store.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

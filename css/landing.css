@@ -616,29 +616,6 @@ main:focus {
   color: var(--color-ink-soft);
 }
 
-.countdown__closed,
-.entry-form__closed {
-  display: block;
-  padding: var(--space-4);
-  margin-bottom: var(--space-5);
-  font-size: var(--fs-sm);
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  text-align: center;
-  background: var(--color-ink);
-  color: var(--color-cream);
-}
-
-.countdown__closed[hidden],
-.entry-form__closed[hidden] {
-  display: none;
-}
-
-.is-closed .countdown {
-  display: none;
-}
-
 .facts {
   margin: 0;
   border-top: var(--rule-ink);
@@ -806,19 +783,6 @@ main:focus {
   background: var(--color-paper);
 }
 
-.entry-form__fieldset {
-  display: grid;
-  gap: var(--space-5);
-  min-width: 0;
-  margin: 0;
-  padding: 0;
-  border: 0;
-}
-
-.entry-form__fieldset:disabled {
-  opacity: 0.5;
-}
-
 .field {
   display: grid;
   gap: var(--space-2);
@@ -876,98 +840,6 @@ main:focus {
   font-family: var(--font-mono);
 }
 
-.check {
-  display: grid;
-  grid-template-columns: 28px minmax(0, 1fr);
-  gap: var(--space-3);
-  align-items: start;
-}
-
-.check__input {
-  appearance: none;
-  width: 28px;
-  height: 28px;
-  margin: 0;
-  margin-top: 2px;
-  background: var(--color-cream);
-  border: var(--border-cta) solid var(--color-ink);
-  border-radius: 0;
-  cursor: pointer;
-  display: grid;
-  place-content: center;
-}
-
-.check__input::before {
-  content: "";
-  width: 14px;
-  height: 14px;
-  background: var(--color-ink);
-  transform: scale(0);
-  transition: transform var(--dur-fast) var(--ease);
-}
-
-.check__input:checked {
-  background: var(--color-accent);
-}
-
-.check__input:checked::before {
-  transform: scale(1);
-}
-
-.check__input[aria-invalid="true"] {
-  border: var(--border-strong) solid var(--mana-r);
-}
-
-.check__label {
-  font-size: var(--fs-sm);
-  line-height: 1.5;
-  cursor: pointer;
-  /* zona táctil ≥ 44px junto con la casilla */
-  min-height: 32px;
-  padding-block: var(--space-1);
-}
-
-.field--check .field__error {
-  padding-left: calc(28px + var(--space-3));
-}
-
-.entry-form__submit {
-  margin-top: var(--space-2);
-}
-
-.entry-form__demo {
-  margin-top: var(--space-5);
-  font-size: var(--fs-xs);
-  color: var(--color-ink-soft);
-}
-
-.entry-form__demo .mono {
-  font-weight: 700;
-  padding: 0 0.35em;
-  border: var(--rule-ink);
-  color: var(--color-ink);
-}
-
-.entry-form__closed {
-  margin-top: var(--space-5);
-  margin-bottom: 0;
-}
-
-.entry-success > * + * {
-  margin-top: var(--space-4);
-}
-
-.entry-success:focus {
-  outline: none;
-  box-shadow: none;
-}
-
-.entry-success__title {
-  font-size: var(--fs-2xl);
-  padding-bottom: var(--space-4);
-  border-bottom: var(--rule-ink);
-}
-
 @media (min-width: 640px) {
   .entry__panel {
     padding: var(--space-6);
@@ -992,6 +864,298 @@ main:focus {
 
   .entry__panel {
     padding: var(--space-7);
+  }
+}
+
+/* ---------------------------------------------------------------------
+   Registro de participantes
+   --------------------------------------------------------------------- */
+.registry__grid {
+  display: grid;
+  gap: var(--space-6);
+  min-width: 0;
+}
+
+.registry-form {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.registry-form__entries {
+  max-width: 10rem;
+  font-weight: 700;
+  -moz-appearance: textfield;
+}
+
+.registry__live {
+  margin-top: var(--space-5);
+  padding-top: var(--space-4);
+  border-top: var(--rule);
+}
+
+.registry__list {
+  min-width: 0;
+}
+
+.registry__summary {
+  margin-bottom: var(--space-3);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.registry-table {
+  width: 100%;
+  border-collapse: collapse;
+  border-top: var(--border-cta) solid var(--color-ink);
+  border-bottom: var(--border-cta) solid var(--color-ink);
+  font-size: var(--fs-sm);
+}
+
+.registry-table th,
+.registry-table td {
+  padding: var(--space-3) var(--space-2);
+  text-align: left;
+  vertical-align: middle;
+  border-bottom: var(--rule);
+}
+
+.registry-table thead th {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-ink-soft);
+  border-bottom: var(--rule-ink);
+}
+
+.registry-table tfoot th,
+.registry-table tfoot td {
+  border-top: var(--rule-ink);
+  border-bottom: 0;
+  font-weight: 700;
+}
+
+.registry-table tfoot th {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.registry-table.is-empty tbody,
+.registry-table.is-empty tfoot {
+  display: none;
+}
+
+.registry-table__name {
+  min-width: 0;
+}
+
+.registry-table__player {
+  display: block;
+  font-weight: 600;
+  font-size: var(--fs-base);
+  overflow-wrap: anywhere;
+}
+
+.registry-table__badge {
+  margin-top: var(--space-1);
+}
+
+.registry-table tr.is-winner .registry-table__player::before {
+  content: "★ ";
+  color: var(--mana-gold);
+}
+
+.stepper {
+  display: inline-grid;
+  grid-template-columns: 44px 4.5rem 44px;
+  border: var(--border-cta) solid var(--color-ink);
+  background: var(--color-cream);
+}
+
+.stepper__btn {
+  min-height: 44px;
+  font-family: var(--font-mono);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1;
+  background: transparent;
+  border: 0;
+  color: var(--color-ink);
+  cursor: pointer;
+}
+
+.stepper__btn:hover:not(:disabled) {
+  background: var(--color-accent);
+}
+
+.stepper__btn:disabled {
+  color: #A39D92;
+  cursor: not-allowed;
+}
+
+.stepper__input {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-inline: var(--rule-ink);
+  border-radius: 0;
+  background: transparent;
+  text-align: center;
+  font-size: max(16px, var(--fs-base));
+  font-weight: 700;
+  -moz-appearance: textfield;
+}
+
+.stepper__input::-webkit-outer-spin-button,
+.stepper__input::-webkit-inner-spin-button,
+.registry-form__entries::-webkit-outer-spin-button,
+.registry-form__entries::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.registry-table__prob {
+  min-width: 7.5rem;
+}
+
+.registry-table__pct {
+  display: block;
+  font-weight: 700;
+  font-size: var(--fs-base);
+}
+
+.registry-table tr.is-winner .registry-table__pct {
+  font-size: var(--fs-xs);
+  font-weight: 400;
+  color: var(--color-ink-soft);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.registry-table__bar {
+  display: block;
+  height: 6px;
+  margin-top: var(--space-1);
+  background: var(--color-paper-deep);
+  border: var(--rule);
+}
+
+.registry-table__bar > span {
+  display: block;
+  height: 100%;
+  background: var(--color-ink);
+  transition: width var(--dur-base) var(--ease);
+}
+
+.registry-table__del {
+  width: 44px;
+  text-align: right;
+}
+
+.registry-table__remove {
+  width: 44px;
+  height: 44px;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  background: transparent;
+  border: var(--rule-ink);
+  color: var(--mana-r);
+  cursor: pointer;
+}
+
+.registry-table__remove:hover {
+  background: var(--mana-r);
+  color: var(--color-cream);
+  border-color: var(--mana-r);
+}
+
+.registry__empty {
+  padding: var(--space-6) var(--space-4);
+  border: 1px dashed var(--color-rule);
+  color: var(--color-ink-soft);
+  text-align: center;
+}
+
+.registry__note {
+  margin-top: var(--space-4);
+  font-size: var(--fs-xs);
+  color: var(--color-ink-soft);
+}
+
+/* Móvil: cada fila de la tabla pasa a ser una ficha */
+@media (max-width: 639px) {
+  .registry-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .registry-table,
+  .registry-table tbody,
+  .registry-table tfoot {
+    display: block;
+  }
+
+  .registry-table tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 44px;
+    grid-template-areas:
+      "name del"
+      "entries entries"
+      "prob prob";
+    gap: var(--space-2) var(--space-3);
+    padding: var(--space-4) 0;
+    border-bottom: var(--rule);
+  }
+
+  .registry-table tbody td {
+    padding: 0;
+    border: 0;
+  }
+
+  .registry-table__name { grid-area: name; }
+  .registry-table__del { grid-area: del; }
+  .registry-table__entries { grid-area: entries; }
+  .registry-table__prob { grid-area: prob; min-width: 0; }
+
+  .registry-table tfoot tr {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-2);
+    padding: var(--space-3) 0;
+  }
+
+  .registry-table tfoot th,
+  .registry-table tfoot td {
+    padding: 0;
+    border: 0;
+  }
+
+  .registry-table tfoot td:empty {
+    display: none;
+  }
+}
+
+@media (min-width: 960px) {
+  .registry__grid {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr);
+    gap: var(--space-8);
+    align-items: start;
+  }
+
+  .registry__form-panel {
+    position: sticky;
+    top: var(--space-5);
   }
 }
 

@@ -169,11 +169,11 @@
 #pas-piece-dice       { --x: 8%;  --y: 59%;  --w: 40%; --ar: 160 / 100; z-index: 2; }
 
 /* Punto exacto de cada pieza al que apunta su etiqueta */
-#pas-piece-box .pas__anchor        { --ax: 12%; --ay: 62%; }
+#pas-piece-box .pas__anchor        { --ax: 14%; --ay: 85%; }
 #pas-piece-mythic .pas__anchor     { --ax: 78%; --ay: 30%; }
-#pas-piece-borderless .pas__anchor { --ax: 22%; --ay: 38%; }
+#pas-piece-borderless .pas__anchor { --ax: 50%; --ay: 44%; }
 #pas-piece-deck .pas__anchor       { --ax: 80%; --ay: 58%; }
-#pas-piece-dice .pas__anchor       { --ax: 24%; --ay: 52%; }
+#pas-piece-dice .pas__anchor       { --ax: 11%; --ay: 76%; }
 
 .pas__piece.is-active {
   filter: drop-shadow(3px 3px 0 var(--color-ink)); /* sombra sólida, blur 0 */

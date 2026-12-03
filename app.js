@@ -4,80 +4,34 @@
    Sorteo del Torneo — lógica (estado, puntuación, sorteo)
    ============================================================ */
 
-const STORAGE_KEY = 'sorteo-torneo-v2';
-const LEGACY_KEY = 'sorteo-torneo-v1';
+/* Datos compartidos con la landing (index.html) a través de js/store.js */
+const Store = window.SorteoStore;
 const UNDO_LIMIT = 100;
-const MAX_ENTRIES = 9999;
-
-/* Premios fijos: 10 cajas para mazos y, al final, el tapete (premio gordo). */
-const DECK_BOXES = 10;
-const PRIZES = [
-  ...Array.from({ length: DECK_BOXES }, (_, i) => ({ id: `caja-${i + 1}`, name: 'Caja para mazos', grand: false })),
-  { id: 'tapete', name: 'Tapete', grand: true },
-];
-
-function freshPrizes() {
-  return PRIZES.map(z => ({ id: z.id, winnerId: null, winnerName: null }));
-}
-
-function prizeInfo(z) {
-  return PRIZES.find(x => x.id === z.id);
-}
-
-function uid() {
-  return Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
-}
-
-function clampEntries(n) {
-  n = Math.floor(Number(n));
-  if (!Number.isFinite(n)) return 0;
-  return Math.min(MAX_ENTRIES, Math.max(0, n));
-}
+const DECK_BOXES = Store.DECK_BOXES;
+const prizeInfo = Store.prizeInfo;
+const clampEntries = Store.clampEntries;
+const freshPrizes = Store.freshPrizes;
+const uid = Store.uid;
 
 /* ---------- Estado ---------- */
 
-let state = load();
+let state = Store.load();
 let undoStack = [];
 let drawing = false;
 let editingId = null;
 
-function load() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) {
-      const data = JSON.parse(raw);
-      if (Array.isArray(data.players) && Array.isArray(data.prizes)) {
-        // Asegura que los premios coinciden con la lista fija, conservando ganadores.
-        data.prizes = PRIZES.map(z => {
-          const old = data.prizes.find(x => x.id === z.id);
-          return { id: z.id, winnerId: old ? old.winnerId : null, winnerName: old ? old.winnerName : null };
-        });
-        data.players = data.players.map(p => ({ id: p.id, name: String(p.name), entries: clampEntries(p.entries) }));
-        return data;
-      }
-    }
-    // Migración desde la versión anterior (Jugó/Ganó/2.º): conserva nombres y total.
-    const legacy = localStorage.getItem(LEGACY_KEY);
-    if (legacy) {
-      const old = JSON.parse(legacy);
-      if (Array.isArray(old.players)) {
-        const players = old.players.map(p => ({
-          id: p.id || uid(),
-          name: String(p.name),
-          entries: clampEntries((p.played || 0) + 2 * (p.won || 0) + (p.second || 0) + (p.manual || 0)),
-        }));
-        return { players, prizes: freshPrizes() };
-      }
-    }
-  } catch (e) { /* almacenamiento no disponible o corrupto */ }
-  return { players: [], prizes: freshPrizes() };
+function save() {
+  Store.save(state);
 }
 
-function save() {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-  } catch (e) { /* sin persistencia: la app sigue funcionando */ }
-}
+// Si la landing (u otra pestaña) cambia la lista, se refleja aquí al momento.
+Store.subscribe(next => {
+  if (drawing) return;
+  state = next;
+  undoStack = [];
+  if (editingId && !state.players.some(p => p.id === editingId)) editingId = null;
+  render();
+});
 
 /** Aplica un cambio guardando una instantánea para poder deshacer. */
 function mutate(fn) {
@@ -106,6 +60,10 @@ function total(p) {
 
 function winnerIds() {
   return new Set(state.prizes.filter(z => z.winnerId).map(z => z.winnerId));
+}
+
+function prizesOf(id) {
+  return state.prizes.filter(z => z.winnerId === id);
 }
 
 /** Jugadores que pueden ganar el siguiente premio (con participaciones y sin premio). */
@@ -192,9 +150,9 @@ function playerAction(id, act) {
       render();
       break;
     case 'remove': {
-      const prize = state.prizes.find(z => z.winnerId === id);
-      const msg = prize
-        ? `¿Borrar a ${p.name}? Ya ha ganado «${prizeInfo(prize).name}»; ese premio volverá a quedar sin sortear.`
+      const won = prizesOf(id);
+      const msg = won.length
+        ? `¿Borrar a ${p.name}? Ya ha ganado ${won.length === 1 ? `«${prizeInfo(won[0]).name}»` : `${won.length} premios`}; volverán a quedar sin sortear.`
         : `¿Borrar a ${p.name}?`;
       if (confirm(msg)) {
         if (editingId === id) editingId = null;
@@ -208,30 +166,74 @@ function playerAction(id, act) {
   }
 }
 
-async function drawNext() {
-  if (drawing) return;
+/** Sortea un premio (el siguiente de la lista) entre quienes siguen en el bombo. */
+async function drawOne({ fast = false } = {}) {
   const prize = nextPrize();
   const pool = eligible();
-  if (!prize || !pool.length) return;
+  if (!prize || !pool.length) return false;
 
   const winner = weightedPick(pool);
   const info = prizeInfo(prize);
   const label = prizeLabel(prize);
-  editingId = null;
-  drawing = true;
-  render();
-  try {
-    await animateDraw(pool.map(p => p.name), winner.name, label, info.grand);
-  } finally {
-    drawing = false;
-  }
+  await animateDraw(pool.map(p => p.name), winner.name, label, info.grand, fast);
   mutate(s => {
     const z = s.prizes.find(x => x.id === prize.id);
     z.winnerId = winner.id;
     z.winnerName = winner.name;
   });
   celebrate(winner.name, label, info.grand);
+  return true;
 }
+
+async function runDraw(task) {
+  if (drawing) return;
+  editingId = null;
+  drawing = true;
+  render();
+  try {
+    await task();
+  } finally {
+    drawing = false;
+    render();
+  }
+}
+
+/* Por separado: un premio cada vez. */
+function drawNext() {
+  return runDraw(() => drawOne());
+}
+
+/* En bloque: todos los premios restantes seguidos, cada uno con ganador distinto. */
+function drawAll() {
+  const left = state.prizes.filter(z => !z.winnerId).length;
+  if (!left || !eligible().length) return;
+  return runDraw(async () => {
+    while (nextPrize() && eligible().length) {
+      const isLast = state.prizes.filter(z => !z.winnerId).length === 1;
+      await drawOne({ fast: !isLast });
+      await wait(isLast ? 0 : 1100);
+    }
+  });
+}
+
+/* Lote completo: un único ganador se lleva todos los premios que quedan. */
+function drawLot() {
+  const left = state.prizes.filter(z => !z.winnerId);
+  const pool = eligible();
+  if (!left.length || !pool.length) return;
+  if (!confirm(`¿Sortear el lote completo (${left.length} premio${left.length === 1 ? '' : 's'}) para un único ganador?`)) return;
+  return runDraw(async () => {
+    const winner = weightedPick(pool);
+    const label = `Lote completo · ${left.length} premio${left.length === 1 ? '' : 's'}`;
+    await animateDraw(pool.map(p => p.name), winner.name, label, true);
+    mutate(s => s.prizes.forEach(z => {
+      if (!z.winnerId) { z.winnerId = winner.id; z.winnerName = winner.name; }
+    }));
+    celebrate(winner.name, label, true);
+  });
+}
+
+const wait = ms => new Promise(r => setTimeout(r, ms));
 
 /** Nombre visible del premio: «Caja para mazos 3/10» o «Tapete · Premio gordo». */
 function prizeLabel(z) {
@@ -260,7 +262,7 @@ function resetAll() {
    animateDraw(names, winnerName, prizeName) -> Promise
    Muestra nombres pasando por el escenario y se detiene en el ganador. */
 
-function animateDraw(names, winnerName, prizeName, grand) {
+function animateDraw(names, winnerName, prizeName, grand, fast) {
   const stage = $('#stage');
   stage.classList.toggle('is-grand', !!grand);
   const nameEl = $('#stage-name');
@@ -280,7 +282,7 @@ function animateDraw(names, winnerName, prizeName, grand) {
       setTimeout(() => finish(), reduce ? 400 : 900);
       return;
     }
-    const steps = grand ? 40 : 26; // el premio gordo se hace esperar más
+    const steps = fast ? 12 : grand ? 40 : 26; // el premio gordo se hace esperar más
     let i = 0;
     let last = -1;
     const tick = () => {
@@ -372,8 +374,9 @@ function renderPlayers() {
   for (const p of sorted) {
     const node = tpl.content.firstElementChild.cloneNode(true);
     const t = total(p);
-    const prize = state.prizes.find(z => z.winnerId === p.id);
-    const hasPrize = !!prize;
+    const won = prizesOf(p.id);
+    const prize = won[0];
+    const hasPrize = won.length > 0;
     const prob = !hasPrize && poolSum > 0 ? t / poolSum : 0;
     const editing = editingId === p.id;
 
@@ -381,7 +384,8 @@ function renderPlayers() {
     node.classList.toggle('has-prize', hasPrize);
     node.classList.toggle('is-editing', editing);
     node.querySelector('.player-name').textContent = p.name;
-    node.querySelector('.player-stats').textContent = hasPrize ? `Premio: ${prizeLabel(prize)}` : '';
+    node.querySelector('.player-stats').textContent = !hasPrize ? ''
+      : won.length > 1 ? `Lote completo: ${won.length} premios` : `Premio: ${prizeLabel(prize)}`;
 
     node.querySelector('.player-total').textContent = `${t} ${t === 1 ? 'participación' : 'participaciones'}`;
     node.querySelector('.player-prob').textContent = hasPrize
@@ -450,6 +454,8 @@ function renderControls() {
   $('#reset-all-btn').disabled = drawing;
 
   btn.disabled = drawing || !next || !pool.length;
+  $('#draw-all-btn').disabled = btn.disabled;
+  $('#draw-lot-btn').disabled = btn.disabled;
   if (drawing) btn.textContent = 'Sorteando…';
   else if (!next) btn.textContent = 'Sorteo completado';
   else btn.textContent = prizeInfo(next).grand
@@ -504,6 +510,8 @@ $('#player-list').addEventListener('click', e => {
 
 $('#undo-btn').addEventListener('click', undo);
 $('#draw-btn').addEventListener('click', drawNext);
+$('#draw-all-btn').addEventListener('click', drawAll);
+$('#draw-lot-btn').addEventListener('click', drawLot);
 $('#reset-draw-btn').addEventListener('click', resetDraw);
 $('#reset-all-btn').addEventListener('click', resetAll);
 

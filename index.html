@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SORTILEGIO · Sorteo Nº 07 · Lote «Mesa Completa»</title>
-  <meta name="description" content="Sorteamos un lote completo de Magic —caja de sobres sellada, cartas foil y accesorios— y para entrar solo tienes que rellenar el formulario, gratis y en un minuto.">
+  <title>SORTILEGIO · Sorteo final del torneo</title>
+  <meta name="description" content="Sorteo final del torneo de Magic: 10 cajas para mazos y 1 tapete de juego. Sorteo ponderado y en directo según las participaciones de cada jugador.">
   <meta name="theme-color" content="#1A1918">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231A1918'/%3E%3Cpath d='M32 8 L38 26 L56 32 L38 38 L32 56 L26 38 L8 32 L26 26 Z' fill='%23F5C736'/%3E%3C/svg%3E">
 
@@ -18,7 +18,9 @@
   <link rel="stylesheet" href="css/landing.css">
   <link rel="stylesheet" href="css/showcase.css">
 
+  <script src="js/store.js" defer></script>
   <script src="js/landing.js" defer></script>
+  <script src="js/registro.js" defer></script>
   <script src="js/showcase.js" defer></script>
 </head>
 <body>
@@ -26,8 +28,8 @@
 
   <!-- 1. Barra de anuncio -->
   <div class="announce" role="region" aria-label="Aviso">
-    <p class="announce__text announce__text--long">&lt; SORTEO Nº 07 ACTIVO · PARTICIPACIÓN GRATUITA · ENVÍO ASEGURADO A GANADORES &gt;</p>
-    <p class="announce__text announce__text--short">&lt; SORTEO ACTIVO · CIERRA EL 31/01 &gt;</p>
+    <p class="announce__text announce__text--long">&lt; SORTEO FINAL DEL TORNEO · 10 CAJAS PARA MAZOS + 1 TAPETE DE JUEGO &gt;</p>
+    <p class="announce__text announce__text--short">&lt; 10 CAJAS + 1 TAPETE &gt;</p>
   </div>
 
   <!-- 2. Header -->
@@ -40,21 +42,21 @@
 
       <nav class="site-nav" id="site-nav" aria-label="Principal">
         <ul class="site-nav__list site-nav__list--left" role="list">
-          <li><a class="site-nav__link" href="#premios">SORTEOS</a></li>
+          <li><a class="site-nav__link" href="#premios">PREMIOS</a></li>
           <li><a class="site-nav__link" href="#como-participar">CÓMO PARTICIPAR</a></li>
           <li><a class="site-nav__link" href="#bases">BASES</a></li>
         </ul>
         <ul class="site-nav__list site-nav__list--right" role="list">
-          <li><button class="site-nav__link" type="button" aria-disabled="true">MI CUENTA<span class="visually-hidden"> (próximamente)</span></button></li>
-          <li><button class="site-nav__link" type="button" aria-disabled="true">BUSCAR<span class="visually-hidden"> (próximamente)</span></button></li>
-          <li><a class="site-nav__link site-nav__link--entries" href="#participar">ENTRADAS (<span data-entries-count>0</span>)</a></li>
+          <li><a class="site-nav__link" href="#participar">REGISTRO</a></li>
+          <li><a class="site-nav__link" href="sorteo.html">SORTEO EN DIRECTO</a></li>
+          <li><a class="site-nav__link site-nav__link--entries" href="#participar">BOLETOS (<span data-stat="tickets">0</span>)</a></li>
         </ul>
       </nav>
 
       <a class="brand" href="#top" aria-label="SORTILEGIO, inicio">SORTILEGIO</a>
 
       <a class="site-header__entries" href="#participar">
-        <span class="visually-hidden">Entradas: </span><span class="site-header__entries-n mono" data-entries-count>0</span>
+        <span class="visually-hidden">Boletos: </span><span class="site-header__entries-n mono" data-stat="tickets">0</span>
       </a>
     </div>
   </header>
@@ -65,42 +67,42 @@
     <section id="hero" class="hero" aria-labelledby="hero-title">
       <div class="container hero__grid">
         <div class="hero__content">
-          <p class="eyebrow hero__eyebrow">SORTEO Nº 07 · TEMPORADA DE INVIERNO</p>
-          <h1 class="hero__title" id="hero-title">ABRE EL LOTE, LLÉVATE LA MESA</h1>
-          <p class="hero__lead">Sorteamos un lote completo de Magic —caja de sobres sellada, cartas foil y accesorios— y para entrar solo tienes que rellenar el formulario, gratis y en un minuto.</p>
+          <p class="eyebrow hero__eyebrow">SORTEO FINAL DEL TORNEO</p>
+          <h1 class="hero__title" id="hero-title">ONCE PREMIOS PARA CERRAR EL TORNEO</h1>
+          <p class="hero__lead">Sorteamos 10 cajas para mazos y 1 tapete de juego entre los participantes del torneo. Cada participación es un boleto más en el bombo.</p>
 
           <div class="hero__status">
             <p class="status-line">
               <span class="status-dot" aria-hidden="true">●</span>
-              <span data-status-label>Participación abierta</span>
+              <span data-status-label>Registro abierto</span>
               <span class="status-line__sep" aria-hidden="true">·</span>
-              <span>Cierra el <time datetime="2027-01-31T23:59:00+01:00">31 de enero de 2027 a las 23:59 (CET)</time></span>
+              <span><span data-stat="players">0</span> participantes · <span data-stat="tickets">0</span> boletos</span>
             </p>
-            <p class="hero__mini-countdown mono" aria-hidden="true" data-countdown-mini>-- d · -- h · -- min</p>
+            <p class="hero__mini-countdown mono">Premios sorteados: <span data-stat="drawn">0</span>/11</p>
           </div>
 
           <div class="hero__ctas">
-            <a class="btn btn--primary btn--lg" href="#participar">PARTICIPAR EN EL SORTEO</a>
-            <a class="btn btn--ghost btn--lg" href="#premios">VER EL LOTE COMPLETO</a>
+            <a class="btn btn--primary btn--lg" href="#participar">REGISTRAR PARTICIPANTES</a>
+            <a class="btn btn--ghost btn--lg" href="#premios">VER LOS PREMIOS</a>
           </div>
 
-          <p class="hero__micro">Una participación por persona. Sorteo en directo y aleatorio. <a href="#bases">Leer las bases</a></p>
+          <p class="hero__micro">Un premio por persona. Sorteo ponderado y en directo. <a href="sorteo.html">Ir al sorteo en directo</a></p>
         </div>
 
         <div class="hero__visual" id="prize-showcase" data-component="PrizeAnatomyShowcase">
           <!-- PrizeAnatomyShowcase · estilos en css/showcase.css · interacción y líneas en js/showcase.js -->
           <div class="pas" role="group" aria-labelledby="pas-title">
             <div class="pas__head">
-              <p class="eyebrow pas__kicker" id="pas-title">Premio principal · Lote «Mesa Completa»</p>
-              <p class="pas__lede">Todo lo que necesitas para abrir sobres esta noche y jugar mañana.</p>
-              <p class="pas__hint mono">Pasa el cursor o toca una etiqueta para ver edición, idioma y condición.</p>
+              <p class="eyebrow pas__kicker" id="pas-title">Premios del sorteo · 10 cajas + 1 tapete</p>
+              <p class="pas__lede">Lote completo listo para jugar: cajas para guardar el mazo y un tapete para desplegarlo.</p>
+              <p class="pas__hint mono">Pasa el cursor o toca una etiqueta para ver más detalles.</p>
             </div>
 
             <div class="pas__body">
               <!-- Composición del lote: ilustración original HTML/CSS/SVG -->
-              <div class="pas__stage" role="img" aria-label="Ilustración del lote «Mesa Completa»: caja de sobres sellada, carta mítica foil, carta de arte sin borde, fundas con deck box y dados con contadores sobre un playmat.">
+              <div class="pas__stage" role="img" aria-label="Ilustración de los premios: diez cajas para mazos apiladas, una caja abierta con cartas, una caja cerrada con su cierre, una caja con fundas y un tapete enrollado sobre el tapete de bordes cosidos.">
 
-                <!-- 6 · Playmat -->
+                <!-- 6 · Tapete (premio gordo) con bordes cosidos -->
                 <div class="pas__mat" id="pas-piece-mat">
                   <svg class="pas__mat-art" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
                     <g fill="none" stroke="#3E3A35" stroke-width="1">
@@ -118,71 +120,60 @@
                   </span>
                 </div>
 
-                <!-- 1 · Caja de sobres sellada -->
+                <!-- 1 · Diez cajas para mazos apiladas -->
                 <div class="pas__piece" id="pas-piece-box" data-hit>
                   <svg viewBox="0 0 140 110" aria-hidden="true" focusable="false">
-                    <path d="M112 24 L134 8 V90 L112 106 Z" fill="#4A3727" stroke="#1A1918" stroke-width="1.5" stroke-linejoin="round"/>
-                    <path d="M117 28 V98 M122 24 V95 M127 20 V91 M131 17 V88" stroke="#1A1918" stroke-width=".6" opacity=".55"/>
-                    <path d="M6 24 L28 8 H134 L112 24 Z" fill="#E6E0D3" stroke="#1A1918" stroke-width="1.5" stroke-linejoin="round"/>
-                    <path d="M20 20 L36 11 M34 21 L50 11 M100 21 L116 11 M114 21 L128 12" stroke="#1A1918" stroke-width=".6" opacity=".5"/>
-                    <rect x="6" y="24" width="106" height="82" fill="#684E38" stroke="#1A1918" stroke-width="1.5"/>
-                    <path d="M6 40 H112" stroke="#1A1918" stroke-width="1"/>
-                    <path d="M6 92 H112 M6 96 H112 M6 100 H112" stroke="#1A1918" stroke-width=".6" opacity=".5"/>
-                    <rect x="6" y="52" width="106" height="32" fill="#FAF7F2" stroke="#1A1918" stroke-width="1"/>
-                    <circle cx="59" cy="68" r="13" fill="none" stroke="#1A1918" stroke-width=".7"/>
-                    <path d="M59 57 L62 65 L70 68 L62 71 L59 79 L56 71 L48 68 L56 65 Z" fill="#F5C736" stroke="#1A1918" stroke-width="1" stroke-linejoin="round"/>
-                    <path d="M14 63 H38 M14 68 H34 M14 73 H38 M80 63 H104 M84 68 H104 M80 73 H104" stroke="#1A1918" stroke-width="1.2"/>
-                    <path d="M22 106 L50 24 M32 106 L60 24" stroke="#FAF7F2" stroke-width="1.2" opacity=".3"/>
-                    <path d="M84 8 L92 8 L70 24 L62 24 Z" fill="#F5C736" stroke="#1A1918" stroke-width="1" stroke-linejoin="round"/>
-                    <rect x="62" y="24" width="8" height="16" fill="#F5C736" stroke="#1A1918" stroke-width="1"/>
+                    <g><rect x="3.0" y="82" width="32" height="23" fill="#684E38" stroke="#1A1918" stroke-width="1.2"/><path d="M3.0 89 H35.0" stroke="#1A1918" stroke-width=".8"/><rect x="16.0" y="87" width="6" height="4" fill="#F5C736" stroke="#1A1918" stroke-width=".7"/><rect x="6.0" y="92" width="26" height="10" fill="none" stroke="#FAF7F2" stroke-width=".5" stroke-dasharray="1.5 1.5" opacity=".55"/></g>
+                    <g><rect x="37.0" y="82" width="32" height="23" fill="#2D6A4F" stroke="#1A1918" stroke-width="1.2"/><path d="M37.0 89 H69.0" stroke="#1A1918" stroke-width=".8"/><rect x="50.0" y="87" width="6" height="4" fill="#F5C736" stroke="#1A1918" stroke-width=".7"/><rect x="40.0" y="92" width="26" height="10" fill="none" stroke="#FAF7F2" stroke-width=".5" stroke-dasharray="1.5 1.5" opacity=".55"/></g>
+                    <g><rect x="71.0" y="82" width="32" height="23" fill="#2B5B84" stroke="#1A1918" stroke-width="1.2"/><path d="M71.0 89 H103.0" stroke="#1A1918" stroke-width=".8"/><rect x="84.0" y="87" width="6" height="4" fill="#F5C736" stroke="#1A1918" stroke-width=".7"/><rect x="74.0" y="92" width="26" height="10" fill="none" stroke="#FAF7F2" stroke-width=".5" stroke-dasharray="1.5 1.5" opacity=".55"/></g>
+                    <g><rect x="105.0" y="82" width="32" height="23" fill="#232120" stroke="#1A1918" stroke-width="1.2"/><path d="M105.0 89 H137.0" stroke="#1A1918" stroke-width=".8"/><rect x="118.0" y="87" width="6" height="4" fill="#F5C736" stroke="#1A1918" stroke-width=".7"/><rect x="108.0" y="92" width="26" height="10" fill="none" stroke="#FAF7F2" stroke-width=".5" stroke-dasharray="1.5 1.5" opacity=".55"/></g>
+                    <g><rect x="20.0" y="57" width="32" height="23" fill="#9E2A2B" stroke="#1A1918" stroke-width="1.2"/><path d="M20.0 64 H52.0" stroke="#1A1918" stroke-width=".8"/><rect x="33.0" y="62" width="6" height="4" fill="#F5C736" stroke="#1A1918" stroke-width=".7"/><rect x="23.0" y="67" width="26" height="10" fill="none" stroke="#FAF7F2" stroke-width=".5" stroke-dasharray="1.5 1.5" opacity=".55"/></g>
+                    <g><rect x="54.0" y="57" width="32" height="23" fill="#B6892C" stroke="#1A1918" stroke-width="1.2"/><path d="M54.0 64 H86.0" stroke="#1A1918" stroke-width=".8"/><rect x="67.0" y="62" width="6" height="4" fill="#F5C736" stroke="#1A1918" stroke-width=".7"/><rect x="57.0" y="67" width="26" height="10" fill="none" stroke="#FAF7F2" stroke-width=".5" stroke-dasharray="1.5 1.5" opacity=".55"/></g>
+                    <g><rect x="88.0" y="57" width="32" height="23" fill="#2B5B84" stroke="#1A1918" stroke-width="1.2"/><path d="M88.0 64 H120.0" stroke="#1A1918" stroke-width=".8"/><rect x="101.0" y="62" width="6" height="4" fill="#F5C736" stroke="#1A1918" stroke-width=".7"/><rect x="91.0" y="67" width="26" height="10" fill="none" stroke="#FAF7F2" stroke-width=".5" stroke-dasharray="1.5 1.5" opacity=".55"/></g>
+                    <g><rect x="37.0" y="32" width="32" height="23" fill="#684E38" stroke="#1A1918" stroke-width="1.2"/><path d="M37.0 39 H69.0" stroke="#1A1918" stroke-width=".8"/><rect x="50.0" y="37" width="6" height="4" fill="#F5C736" stroke="#1A1918" stroke-width=".7"/><rect x="40.0" y="42" width="26" height="10" fill="none" stroke="#FAF7F2" stroke-width=".5" stroke-dasharray="1.5 1.5" opacity=".55"/></g>
+                    <g><rect x="71.0" y="32" width="32" height="23" fill="#2D6A4F" stroke="#1A1918" stroke-width="1.2"/><path d="M71.0 39 H103.0" stroke="#1A1918" stroke-width=".8"/><rect x="84.0" y="37" width="6" height="4" fill="#F5C736" stroke="#1A1918" stroke-width=".7"/><rect x="74.0" y="42" width="26" height="10" fill="none" stroke="#FAF7F2" stroke-width=".5" stroke-dasharray="1.5 1.5" opacity=".55"/></g>
+                    <g><rect x="54.0" y="7" width="32" height="23" fill="#9E2A2B" stroke="#1A1918" stroke-width="1.2"/><path d="M54.0 14 H86.0" stroke="#1A1918" stroke-width=".8"/><rect x="67.0" y="12" width="6" height="4" fill="#F5C736" stroke="#1A1918" stroke-width=".7"/><rect x="57.0" y="17" width="26" height="10" fill="none" stroke="#FAF7F2" stroke-width=".5" stroke-dasharray="1.5 1.5" opacity=".55"/></g>
+                    <g transform="translate(112 8)"><rect width="24" height="14" fill="#FAF7F2" stroke="#1A1918" stroke-width="1"/><text x="12" y="10.5" text-anchor="middle" font-family="Space Mono, monospace" font-size="9" font-weight="700" fill="#1A1918">×10</text></g>
                   </svg>
                   <span class="pas__anchor" id="pas-anchor-1" data-n="01"></span>
                 </div>
 
-                <!-- 3 · Carta de arte alternativo sin borde -->
+                <!-- 3 · Caja cerrada: cierre seguro -->
                 <div class="pas__piece" id="pas-piece-borderless" data-hit>
                   <svg viewBox="0 0 126 176" aria-hidden="true" focusable="false">
-                    <rect width="126" height="176" fill="#1F3550"/>
-                    <g fill="none" stroke="#F5C736" stroke-width=".6" opacity=".5">
-                      <circle cx="44" cy="46" r="30"/>
-                      <circle cx="44" cy="46" r="41"/>
-                      <circle cx="44" cy="46" r="53"/>
-                    </g>
-                    <circle cx="44" cy="46" r="20" fill="#F5C736" stroke="#1A1918" stroke-width="1"/>
-                    <circle cx="53" cy="39" r="17" fill="#1F3550"/>
-                    <g fill="#FAF7F2"><circle cx="92" cy="22" r="1.3"/><circle cx="108" cy="44" r="1"/><circle cx="84" cy="56" r="1"/><circle cx="18" cy="96" r="1"/><circle cx="114" cy="14" r="1"/></g>
-                    <path d="M0 122 L22 98 L40 110 L64 82 L90 104 L126 86 V176 H0 Z" fill="#2D6A4F" stroke="#1A1918" stroke-width="1"/>
-                    <path d="M60 90 L54 100 M64 88 L57 102 M68 92 L62 104 M24 104 L18 112 M28 106 L22 116 M104 98 L98 108 M110 96 L104 106" stroke="#FAF7F2" stroke-width=".6" opacity=".55"/>
-                    <path d="M86 118 V92 L91 84 L96 92 V118 Z" fill="#1A1918"/>
-                    <rect x="89.5" y="98" width="3" height="5" fill="#F5C736"/>
-                    <path d="M0 142 L30 124 L58 138 L86 120 L126 134 V176 H0 Z" fill="#1A1918"/>
-                    <rect x="8" y="148" width="110" height="20" fill="#1A1918" opacity=".6"/>
-                    <path d="M14 155 H80 M14 161 H62" stroke="#FAF7F2" stroke-width="1.4" opacity=".8"/>
-                    <rect x=".75" y=".75" width="124.5" height="174.5" fill="none" stroke="#1A1918" stroke-width="1.5"/>
+                    <path d="M110 24 L122 14 V158 L110 168 Z" fill="#4A3727" stroke="#1A1918" stroke-width="1.5" stroke-linejoin="round"/>
+                    <path d="M16 24 L28 14 H122 L110 24 Z" fill="#8A6A4E" stroke="#1A1918" stroke-width="1.5" stroke-linejoin="round"/>
+                    <rect x="16" y="24" width="94" height="144" fill="#684E38" stroke="#1A1918" stroke-width="1.5"/>
+                    <rect x="21" y="29" width="84" height="134" fill="none" stroke="#FAF7F2" stroke-width=".7" stroke-dasharray="3 2.5" opacity=".6"/>
+                    <path d="M16 24 H110 V70 Q110 84 96 84 H30 Q16 84 16 70 Z" fill="#4A3727" stroke="#1A1918" stroke-width="1.5"/>
+                    <path d="M21 29 H105 V69 Q105 79 95 79 H31 Q21 79 21 69 Z" fill="none" stroke="#FAF7F2" stroke-width=".7" stroke-dasharray="3 2.5" opacity=".6"/>
+                    <circle cx="63" cy="78" r="9" fill="#F5C736" stroke="#1A1918" stroke-width="1.5"/>
+                    <circle cx="63" cy="78" r="4.5" fill="none" stroke="#1A1918" stroke-width="1"/>
+                    <path d="M44 112 L63 104 L82 112 V128 C82 140 72 148 63 152 C54 148 44 140 44 128 Z" fill="none" stroke="#F5C736" stroke-width="1.3" stroke-linejoin="round" opacity=".85"/>
                   </svg>
-                  <span class="pas__foil pas__foil--soft" aria-hidden="true"></span>
                   <span class="pas__anchor" id="pas-anchor-3" data-n="03"></span>
                 </div>
 
-                <!-- 2 · Carta mítica foil -->
+                <!-- 2 · Caja abierta: capacidad para 100 cartas -->
                 <div class="pas__piece" id="pas-piece-mythic" data-hit>
                   <svg viewBox="0 0 126 176" aria-hidden="true" focusable="false">
-                    <rect x=".75" y=".75" width="124.5" height="174.5" fill="#FAF7F2" stroke="#1A1918" stroke-width="1.5"/>
-                    <rect x="7" y="7" width="112" height="162" fill="none" stroke="#B6892C" stroke-width="1"/>
-                    <rect x="12" y="14" width="102" height="92" fill="#2B5B84" stroke="#1A1918" stroke-width="1"/>
-                    <circle cx="80" cy="42" r="23" fill="none" stroke="#F5C736" stroke-width=".7" stroke-dasharray="2 3"/>
-                    <circle cx="80" cy="42" r="15" fill="#F5C736" stroke="#1A1918" stroke-width="1"/>
-                    <path d="M12 106 V80 L34 58 L50 74 L66 56 L90 82 L114 66 V106 Z" fill="#1A1918"/>
-                    <path d="M30 66 L24 76 M34 64 L28 76 M62 62 L56 74 M66 60 L60 74" stroke="#FAF7F2" stroke-width=".6" opacity=".6"/>
-                    <path d="M12 106 V92 L40 78 L64 90 L88 80 L114 92 V106 Z" fill="#2D6A4F" stroke="#1A1918" stroke-width="1"/>
-                    <path d="M63 113 L65.6 118.4 L71.5 119.1 L67.1 123.1 L68.3 128.9 L63 126 L57.7 128.9 L58.9 123.1 L54.5 119.1 L60.4 118.4 Z" fill="#F5C736" stroke="#1A1918" stroke-width="1" stroke-linejoin="round"/>
-                    <path d="M18 140 H108 M18 148 H100 M18 156 H84" stroke="#1A1918" stroke-width="1.6" opacity=".5"/>
+                    <path d="M18 74 L30 30 H112 L100 74 Z" fill="#1F4A37" stroke="#1A1918" stroke-width="1.5" stroke-linejoin="round"/>
+                    <path d="M32 36 H106" stroke="#FAF7F2" stroke-width=".6" stroke-dasharray="2 2" opacity=".5"/>
+                    <g stroke="#1A1918" stroke-width=".6">
+                      <rect x="26" y="48" width="74" height="40" fill="#FAF7F2" stroke-width="1.2"/>
+                      <path d="M26 52 H100 M26 55 H100 M26 58 H100 M26 61 H100 M26 64 H100 M26 67 H100 M26 70 H100 M26 73 H100 M26 76 H100 M26 79 H100 M26 82 H100 M26 85 H100" opacity=".55"/>
+                    </g>
+                    <rect x="26" y="44" width="74" height="6" fill="#684E38" stroke="#1A1918" stroke-width="1"/>
+                    <rect x="18" y="74" width="90" height="94" fill="#2D6A4F" stroke="#1A1918" stroke-width="1.5"/>
+                    <path d="M108 74 L118 66 V160 L108 168 Z" fill="#1F4A37" stroke="#1A1918" stroke-width="1.5" stroke-linejoin="round"/>
+                    <rect x="23" y="79" width="80" height="84" fill="none" stroke="#FAF7F2" stroke-width=".6" stroke-dasharray="2 2" opacity=".6"/>
+                    <text x="63" y="128" text-anchor="middle" font-family="Space Mono, monospace" font-size="22" font-weight="700" fill="#FAF7F2">100</text>
+                    <text x="63" y="144" text-anchor="middle" font-family="Space Mono, monospace" font-size="8" fill="#FAF7F2" letter-spacing="1.5">CARTAS</text>
                   </svg>
-                  <span class="pas__foil" aria-hidden="true"></span>
                   <span class="pas__anchor" id="pas-anchor-2" data-n="02"></span>
                 </div>
 
-                <!-- 4 · Fundas y deck box -->
+                <!-- 4 · Fundas y caja: protección para torneo -->
                 <div class="pas__piece" id="pas-piece-deck" data-hit>
                   <svg viewBox="0 0 110 130" aria-hidden="true" focusable="false">
                     <g transform="rotate(-9 24 52)">
@@ -204,23 +195,20 @@
                   <span class="pas__anchor" id="pas-anchor-4" data-n="04"></span>
                 </div>
 
-                <!-- 5 · Dados y contadores -->
+                <!-- 5 · Tapete enrollado: superficie antideslizante -->
                 <div class="pas__piece" id="pas-piece-dice" data-hit>
                   <svg viewBox="0 0 160 100" aria-hidden="true" focusable="false">
-                    <path d="M46 14 L78.9 33 V71 L46 90 L13.1 71 V33 Z" fill="#9E2A2B" stroke="#1A1918" stroke-width="1.5" stroke-linejoin="round"/>
-                    <path d="M46 28 L70 64 H22 Z" fill="#B8433F" stroke="#FAF7F2" stroke-width="1" stroke-linejoin="round"/>
-                    <path d="M46 14 V28 M78.9 33 L46 28 M78.9 33 L70 64 M78.9 71 L70 64 M46 90 L70 64 M46 90 L22 64 M13.1 71 L22 64 M13.1 33 L22 64 M13.1 33 L46 28" stroke="#FAF7F2" stroke-width="1" opacity=".85"/>
-                    <text x="46" y="57" text-anchor="middle" font-family="Space Mono, monospace" font-size="12" font-weight="700" fill="#FAF7F2">20</text>
-                    <g transform="rotate(12 101 71)">
-                      <rect x="88" y="58" width="26" height="26" fill="#FAF7F2" stroke="#1A1918" stroke-width="1.5"/>
-                      <g fill="#1A1918"><circle cx="94.5" cy="64.5" r="2"/><circle cx="101" cy="71" r="2"/><circle cx="107.5" cy="77.5" r="2"/></g>
-                    </g>
-                    <circle cx="122" cy="28" r="14" fill="#F5C736" stroke="#1A1918" stroke-width="1.5"/>
-                    <circle cx="122" cy="28" r="9" fill="none" stroke="#1A1918" stroke-width=".8"/>
-                    <circle cx="149" cy="44" r="9" fill="#FAF7F2" stroke="#1A1918" stroke-width="1.5"/>
-                    <circle cx="149" cy="44" r="5" fill="none" stroke="#1A1918" stroke-width=".8"/>
-                    <circle cx="140" cy="80" r="11" fill="#684E38" stroke="#1A1918" stroke-width="1.5"/>
-                    <circle cx="140" cy="80" r="6.5" fill="none" stroke="#FAF7F2" stroke-width=".8"/>
+                    <defs>
+                      <pattern id="pas-grip" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2.5" cy="2.5" r="1" fill="#1A1918"/></pattern>
+                    </defs>
+                    <rect x="6" y="30" width="126" height="56" fill="#2B5B84" stroke="#1A1918" stroke-width="1.5"/>
+                    <rect x="10" y="34" width="118" height="48" fill="none" stroke="#F5C736" stroke-width=".8" stroke-dasharray="3 2"/>
+                    <g fill="none" stroke="#FAF7F2" stroke-width=".7" opacity=".55"><circle cx="70" cy="58" r="16"/><path d="M70 38 L74 54 L90 58 L74 62 L70 78 L66 62 L50 58 L66 54 Z"/></g>
+                    <path d="M6 86 L6 56 L40 86 Z" fill="#6E5A47" stroke="#1A1918" stroke-width="1.2" stroke-linejoin="round"/>
+                    <path d="M6 86 L6 56 L40 86 Z" fill="url(#pas-grip)" opacity=".6"/>
+                    <rect x="124" y="24" width="20" height="68" fill="#2B5B84" stroke="#1A1918" stroke-width="1.5"/>
+                    <ellipse cx="144" cy="58" rx="10" ry="34" fill="#1F3550" stroke="#1A1918" stroke-width="1.5"/>
+                    <g fill="none" stroke="#FAF7F2" stroke-width=".7" opacity=".6"><ellipse cx="144" cy="58" rx="7" ry="25"/><ellipse cx="144" cy="58" rx="4" ry="15"/></g>
                   </svg>
                   <span class="pas__anchor" id="pas-anchor-5" data-n="05"></span>
                 </div>
@@ -239,33 +227,33 @@
               <!-- Etiquetas: orden 1–6; en desktop impares a la izquierda, pares a la derecha -->
               <ol class="pas__list" role="list">
                 <li class="pas__item" data-side="left" data-piece="pas-piece-box" data-anchor="pas-anchor-1" data-wire="pas-wire-1">
-                  <svg class="pas__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="6" width="18" height="13"/><path d="M3 7 L12 14 L21 7"/></svg>
+                  <svg class="pas__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3 L14.7 8.9 L21 9.6 L16.3 13.9 L17.6 20.2 L12 17 L6.4 20.2 L7.7 13.9 L3 9.6 L9.3 8.9 Z"/></svg>
                   <div class="pas__box">
                     <button class="pas__btn" type="button" aria-expanded="false" aria-controls="pas-extra-1">
                       <span class="pas__num mono" aria-hidden="true">01</span>
-                      <span class="pas__text"><span class="pas__title">Caja sellada</span><span class="pas__detail">36 sobres de la última edición</span></span>
+                      <span class="pas__text"><span class="pas__title">10 cajas para mazos</span><span class="pas__detail">Una caja por ganador</span></span>
                     </button>
-                    <p class="pas__extra mono" id="pas-extra-1">Precintada de fábrica · Inglés</p>
+                    <p class="pas__extra mono" id="pas-extra-1">Premios 1 a 10 del sorteo</p>
                   </div>
                 </li>
                 <li class="pas__item" data-side="right" data-piece="pas-piece-mythic" data-anchor="pas-anchor-2" data-wire="pas-wire-2">
-                  <svg class="pas__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3 L14.7 8.9 L21 9.6 L16.3 13.9 L17.6 20.2 L12 17 L6.4 20.2 L7.7 13.9 L3 9.6 L9.3 8.9 Z"/></svg>
+                  <svg class="pas__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 4 H19 V17 A3 3 0 0 1 16 20 H6"/><path d="M6 20 A3 3 0 0 1 3 17 V16 H13 V17 A3 3 0 0 0 16 20"/><path d="M8 4 A2 2 0 0 0 6 6 V16"/><path d="M10 8 H16 M10 11 H16"/></svg>
                   <div class="pas__box">
                     <button class="pas__btn" type="button" aria-expanded="false" aria-controls="pas-extra-2">
                       <span class="pas__num mono" aria-hidden="true">02</span>
-                      <span class="pas__text"><span class="pas__title">Mítica foil</span><span class="pas__detail">Una carta mítica en foil</span></span>
+                      <span class="pas__text"><span class="pas__title">Capacidad 100 cartas</span><span class="pas__detail">Cabe un mazo completo</span></span>
                     </button>
-                    <p class="pas__extra mono" id="pas-extra-2">Near Mint · Inglés</p>
+                    <p class="pas__extra mono" id="pas-extra-2">Pensada para mazos de 100 cartas</p>
                   </div>
                 </li>
                 <li class="pas__item" data-side="left" data-piece="pas-piece-borderless" data-anchor="pas-anchor-3" data-wire="pas-wire-3">
-                  <svg class="pas__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M11 3 C11 8.5 13.5 11 19 11 C13.5 11 11 13.5 11 19 C11 13.5 8.5 11 3 11 C8.5 11 11 8.5 11 3 Z"/><path d="M19 16 V22 M16 19 H22"/></svg>
+                  <svg class="pas__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="11" width="14" height="10"/><path d="M8 11 V8 A4 4 0 0 1 16 8 V11"/><path d="M12 15 V17"/></svg>
                   <div class="pas__box">
                     <button class="pas__btn" type="button" aria-expanded="false" aria-controls="pas-extra-3">
                       <span class="pas__num mono" aria-hidden="true">03</span>
-                      <span class="pas__text"><span class="pas__title">Arte sin borde</span><span class="pas__detail">Arte alternativo de borde completo</span></span>
+                      <span class="pas__text"><span class="pas__title">Cierre seguro</span><span class="pas__detail">El mazo no se abre solo</span></span>
                     </button>
-                    <p class="pas__extra mono" id="pas-extra-3">Near Mint · Foil · Inglés</p>
+                    <p class="pas__extra mono" id="pas-extra-3">Tapa que cierra firme</p>
                   </div>
                 </li>
                 <li class="pas__item" data-side="right" data-piece="pas-piece-deck" data-anchor="pas-anchor-4" data-wire="pas-wire-4">
@@ -273,29 +261,29 @@
                   <div class="pas__box">
                     <button class="pas__btn" type="button" aria-expanded="false" aria-controls="pas-extra-4">
                       <span class="pas__num mono" aria-hidden="true">04</span>
-                      <span class="pas__text"><span class="pas__title">Fundas y deck box</span><span class="pas__detail">100 fundas mate y caja</span></span>
+                      <span class="pas__text"><span class="pas__title">Protección para torneo</span><span class="pas__detail">Cartas a salvo entre rondas</span></span>
                     </button>
-                    <p class="pas__extra mono" id="pas-extra-4">A estrenar · Tamaño estándar</p>
+                    <p class="pas__extra mono" id="pas-extra-4">Lista para cada torneo</p>
                   </div>
                 </li>
                 <li class="pas__item" data-side="left" data-piece="pas-piece-dice" data-anchor="pas-anchor-5" data-wire="pas-wire-5">
-                  <svg class="pas__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="16" height="16"/><circle cx="8.5" cy="8.5" r="1.1" class="pas__icon-fill"/><circle cx="12" cy="12" r="1.1" class="pas__icon-fill"/><circle cx="15.5" cy="15.5" r="1.1" class="pas__icon-fill"/></svg>
+                  <svg class="pas__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="6" width="18" height="12"/><path d="M6 10 H8 M11 10 H13 M16 10 H18 M6 14 H8 M11 14 H13 M16 14 H18"/></svg>
                   <div class="pas__box">
                     <button class="pas__btn" type="button" aria-expanded="false" aria-controls="pas-extra-5">
                       <span class="pas__num mono" aria-hidden="true">05</span>
-                      <span class="pas__text"><span class="pas__title">Dados y contadores</span><span class="pas__detail">Set de d20 y contadores</span></span>
+                      <span class="pas__text"><span class="pas__title">Superficie antideslizante</span><span class="pas__detail">El tapete no se mueve</span></span>
                     </button>
-                    <p class="pas__extra mono" id="pas-extra-5">Resina · 12 piezas</p>
+                    <p class="pas__extra mono" id="pas-extra-5">Base que se agarra a la mesa</p>
                   </div>
                 </li>
                 <li class="pas__item" data-side="right" data-piece="pas-piece-mat" data-anchor="pas-anchor-6" data-wire="pas-wire-6">
-                  <svg class="pas__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 4 H19 V17 A3 3 0 0 1 16 20 H6"/><path d="M6 20 A3 3 0 0 1 3 17 V16 H13 V17 A3 3 0 0 0 16 20"/><path d="M8 4 A2 2 0 0 0 6 6 V16"/><path d="M10 8 H16 M10 11 H16"/></svg>
+                  <svg class="pas__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14"/><rect x="6" y="8" width="12" height="8" stroke-dasharray="2 1.6"/></svg>
                   <div class="pas__box">
                     <button class="pas__btn" type="button" aria-expanded="false" aria-controls="pas-extra-6">
                       <span class="pas__num mono" aria-hidden="true">06</span>
-                      <span class="pas__text"><span class="pas__title">Playmat</span><span class="pas__detail">Tapete de goma antideslizante</span></span>
+                      <span class="pas__text"><span class="pas__title">Bordes cosidos</span><span class="pas__detail">Tapete: el premio gordo</span></span>
                     </button>
-                    <p class="pas__extra mono" id="pas-extra-6">61 × 35 cm · Borde cosido</p>
+                    <p class="pas__extra mono" id="pas-extra-6">Premio 11 · se sortea al final</p>
                   </div>
                 </li>
               </ol>
@@ -317,18 +305,18 @@
         <ol class="steps" role="list">
           <li class="step">
             <span class="step__num mono" aria-hidden="true">01</span>
-            <h3 class="step__title"><span class="visually-hidden">Paso 1: </span>Rellena el formulario</h3>
-            <p>Déjanos tu nombre, tu email y tu nickname de jugador para que podamos localizarte si ganas.</p>
+            <h3 class="step__title"><span class="visually-hidden">Paso 1: </span>Juega el torneo</h3>
+            <p>La organización te asigna tus participaciones y las apunta en el registro con tu nombre.</p>
           </li>
           <li class="step">
             <span class="step__num mono" aria-hidden="true">02</span>
-            <h3 class="step__title"><span class="visually-hidden">Paso 2: </span>Confirma tu participación</h3>
-            <p>Te enviaremos un email: pulsa el enlace y tu participación quedará registrada.</p>
+            <h3 class="step__title"><span class="visually-hidden">Paso 2: </span>Revisa tus boletos</h3>
+            <p>En la lista aparecen tus participaciones y tu probabilidad de ganar, actualizada al momento.</p>
           </li>
           <li class="step">
             <span class="step__num mono" aria-hidden="true">03</span>
             <h3 class="step__title"><span class="visually-hidden">Paso 3: </span>Mira el sorteo en directo</h3>
-            <p>Elegimos al ganador en directo y de forma aleatoria, y publicamos el resultado en esta web.</p>
+            <p>Se sortean las 10 cajas una a una y el tapete al final. Quien gana un premio sale del bombo.</p>
           </li>
         </ol>
       </div>
@@ -345,41 +333,40 @@
         <div class="prizes">
           <article class="prize prize--main" aria-labelledby="prize-main-title">
             <div class="prize__head">
-              <p class="prize__meta mono">Premio principal · <span class="prize__winners">1 ganador</span></p>
-              <h3 class="prize__title" id="prize-main-title">Lote «Mesa Completa»</h3>
+              <p class="prize__meta mono">Premio gordo · <span class="prize__winners">1 ganador</span></p>
+              <h3 class="prize__title" id="prize-main-title">Tapete de juego</h3>
             </div>
             <ul class="prize__list" role="list">
-              <li>1 caja de sobres sellada (36 sobres) de la última edición, en inglés</li>
-              <li>1 carta mítica foil, Near Mint</li>
-              <li>1 carta de arte alternativo sin borde, foil, Near Mint</li>
-              <li>100 fundas mate de tamaño estándar + deck box</li>
-              <li>Set de dados d20 y contadores (12 piezas)</li>
-              <li>Playmat de goma de 61 × 35 cm con borde cosido</li>
-              <li>Envío asegurado incluido</li>
+              <li>1 tapete de juego (playmat)</li>
+              <li>Superficie antideslizante: no se mueve durante la partida</li>
+              <li>Bordes cosidos</li>
+              <li>Se sortea el último, como premio nº 11</li>
             </ul>
           </article>
 
           <div class="prizes__secondary">
             <article class="prize" aria-labelledby="prize-2-title">
-              <p class="prize__meta mono">Premio secundario · <span class="prize__winners">2 ganadores</span></p>
-              <h3 class="prize__title" id="prize-2-title">Pack de sobres</h3>
+              <p class="prize__meta mono">Premios 1–10 · <span class="prize__winners">10 ganadores</span></p>
+              <h3 class="prize__title" id="prize-2-title">Cajas para mazos</h3>
               <ul class="prize__list" role="list">
-                <li>3 sobres de la última edición, en inglés</li>
-                <li>1 paquete de fundas de tamaño estándar</li>
+                <li>10 cajas para mazos (deck boxes), una por ganador</li>
+                <li>Capacidad para mazos de 100 cartas</li>
+                <li>Cierre seguro y protección para torneo</li>
               </ul>
             </article>
             <article class="prize" aria-labelledby="prize-3-title">
-              <p class="prize__meta mono">Premio secundario · <span class="prize__winners">3 ganadores</span></p>
-              <h3 class="prize__title" id="prize-3-title">Kit de mesa</h3>
+              <p class="prize__meta mono">Modalidades · <span class="prize__winners">a elegir</span></p>
+              <h3 class="prize__title" id="prize-3-title">Por separado o en lote</h3>
               <ul class="prize__list" role="list">
-                <li>Set de dados d20 y contadores</li>
-                <li>1 deck box</li>
+                <li>Por separado: 11 premios, 11 ganadores distintos</li>
+                <li>En bloque: los premios restantes, seguidos</li>
+                <li>Lote completo: un único ganador se lo lleva todo</li>
               </ul>
             </article>
           </div>
         </div>
 
-        <p class="prizes__note muted">Cada participante puede ganar un único premio. El orden de extracción es: premio principal, después los secundarios.</p>
+        <p class="prizes__note muted">En total se sortean 11 premios: 10 cajas para mazos y 1 tapete de juego. Cada participante puede ganar un único premio, salvo que se sortee el lote completo.</p>
       </div>
     </section>
 
@@ -395,154 +382,113 @@
           <div class="rules__status">
             <h3 class="rules__h">Estado</h3>
 
-            <div class="countdown" id="countdown" data-deadline="2027-01-31T23:59:00+01:00" role="timer" aria-label="Tiempo restante hasta el cierre de participaciones">
-              <div class="countdown__unit"><span class="countdown__value mono" data-unit="days">--</span><span class="countdown__label mono">días</span></div>
-              <div class="countdown__unit"><span class="countdown__value mono" data-unit="hours">--</span><span class="countdown__label mono">horas</span></div>
-              <div class="countdown__unit"><span class="countdown__value mono" data-unit="minutes">--</span><span class="countdown__label mono">min</span></div>
-              <div class="countdown__unit"><span class="countdown__value mono" data-unit="seconds">--</span><span class="countdown__label mono">seg</span></div>
+            <div class="countdown tally" role="group" aria-label="Estado del sorteo">
+              <div class="countdown__unit"><span class="countdown__value mono" data-stat="players">0</span><span class="countdown__label mono">jugadores</span></div>
+              <div class="countdown__unit"><span class="countdown__value mono" data-stat="tickets">0</span><span class="countdown__label mono">boletos</span></div>
+              <div class="countdown__unit"><span class="countdown__value mono" data-stat="pool">0</span><span class="countdown__label mono">en bombo</span></div>
+              <div class="countdown__unit"><span class="countdown__value mono"><span data-stat="drawn">0</span>/11</span><span class="countdown__label mono">sorteados</span></div>
             </div>
-            <p class="countdown__closed mono" data-countdown-closed hidden>Participaciones cerradas</p>
 
             <dl class="facts">
               <div class="facts__row">
                 <dt class="mono">Estado</dt>
-                <dd data-status-label>Participación abierta</dd>
+                <dd data-status-label>Registro abierto</dd>
               </div>
               <div class="facts__row">
-                <dt class="mono">Cierre</dt>
-                <dd><time datetime="2027-01-31T23:59:00+01:00">31 de enero de 2027, 23:59 (CET)</time></dd>
+                <dt class="mono">Premios</dt>
+                <dd>10 cajas para mazos + 1 tapete de juego</dd>
               </div>
               <div class="facts__row">
-                <dt class="mono">Sorteo en directo</dt>
-                <dd><time datetime="2027-02-03T20:00:00+01:00">3 de febrero de 2027, 20:00 (CET)</time>, con retransmisión en nuestro canal</dd>
+                <dt class="mono">Orden</dt>
+                <dd>Cajas 1 a 10, una a una; el tapete al final</dd>
               </div>
               <div class="facts__row">
-                <dt class="mono">Participaciones registradas</dt>
-                <dd><span class="mono">—</span> <span class="muted">(se actualiza en tiempo real)</span></dd>
+                <dt class="mono">Sorteo</dt>
+                <dd>En directo, con la <a href="sorteo.html">app del sorteo</a></dd>
               </div>
             </dl>
           </div>
 
           <div class="rules__body">
             <div class="rules__block">
-              <h3 class="rules__h">Cómo elegimos al ganador</h3>
-              <p>Hacemos un sorteo ponderado y aleatorio en directo. Cada participación confirmada cuenta como una opción: nadie tiene más posibilidades que nadie por pagar, porque no se paga. Publicamos la lista anonimizada de participaciones antes del sorteo y la grabación completa después.</p>
+              <h3 class="rules__h">Cómo elegimos a los ganadores</h3>
+              <p>Hacemos un sorteo ponderado y aleatorio: cada participación es un boleto, así que quien tiene más participaciones tiene más opciones, pero cualquiera puede ganar. El azar lo pone el generador criptográfico del navegador. Quien gana un premio sale del bombo para los siguientes.</p>
               <p class="rules__live-link"><a class="link-arrow mono" href="sorteo.html">Sorteo en directo <span aria-hidden="true">→</span></a></p>
             </div>
 
             <div class="rules__block">
-              <h3 class="rules__h">Quién puede participar</h3>
-              <p>Mayores de 18 años con dirección de envío en España peninsular.</p>
+              <h3 class="rules__h">Quién participa</h3>
+              <p>Los jugadores del torneo que figuran en el registro de participantes con al menos una participación.</p>
             </div>
 
             <div class="rules__block">
-              <h3 class="rules__h">Resumen de las bases</h3>
+              <h3 class="rules__h">Bases</h3>
               <ol class="rules__list" role="list">
-                <li><span class="rules__n mono" aria-hidden="true">1.</span> La participación es gratuita y no exige ninguna compra.</li>
-                <li><span class="rules__n mono" aria-hidden="true">2.</span> Una participación por persona y por email. Las duplicadas se anulan.</li>
-                <li><span class="rules__n mono" aria-hidden="true">3.</span> Solo cuentan las participaciones confirmadas por email antes del cierre.</li>
-                <li><span class="rules__n mono" aria-hidden="true">4.</span> Contactaremos con los ganadores por email; si en 7 días no responden, el premio pasa a un suplente sorteado en el mismo directo.</li>
-                <li><span class="rules__n mono" aria-hidden="true">5.</span> Enviamos los premios con seguro en un plazo de 15 días desde la confirmación de la dirección.</li>
-                <li><span class="rules__n mono" aria-hidden="true">6.</span> Usamos tus datos solo para gestionar este sorteo y los borramos al terminar, salvo que aceptes recibir novedades.</li>
+                <li><span class="rules__n mono" aria-hidden="true">1.</span> Participar es gratuito y no exige ninguna compra.</li>
+                <li><span class="rules__n mono" aria-hidden="true">2.</span> La organización registra a cada participante y su número de participaciones antes del sorteo.</li>
+                <li><span class="rules__n mono" aria-hidden="true">3.</span> Cada participación es un boleto; la probabilidad de cada persona se muestra en el registro.</li>
+                <li><span class="rules__n mono" aria-hidden="true">4.</span> Se sortean las 10 cajas para mazos una a una y el tapete al final. Un premio por persona.</li>
+                <li><span class="rules__n mono" aria-hidden="true">5.</span> La organización puede sortear los premios en bloque o el lote completo para un único ganador, anunciándolo antes de empezar.</li>
+                <li><span class="rules__n mono" aria-hidden="true">6.</span> Los nombres se guardan solo en el navegador de la organización; no se envían a ningún servidor.</li>
               </ol>
             </div>
-
-            <details class="full-rules" id="bases-completas">
-              <summary class="full-rules__summary mono">Leer las bases completas</summary>
-              <div class="full-rules__content">
-                <h4>1. Participación</h4>
-                <p>La participación es gratuita y no exige ninguna compra. Pueden participar mayores de 18 años con dirección de envío en España peninsular. Una participación por persona y por email. Las duplicadas se anulan.</p>
-                <h4>2. Plazo</h4>
-                <p>Solo cuentan las participaciones confirmadas por email antes del cierre: 31 de enero de 2027, 23:59 (CET). El sorteo en directo se celebra el 3 de febrero de 2027, 20:00 (CET), con retransmisión en nuestro canal.</p>
-                <h4>3. Premios</h4>
-                <p>Premio principal (1 ganador): Lote «Mesa Completa». Premio secundario (2 ganadores): Pack de sobres. Premio secundario (3 ganadores): Kit de mesa. Cada participante puede ganar un único premio. El orden de extracción es: premio principal, después los secundarios.</p>
-                <h4>4. Mecánica del sorteo</h4>
-                <p>Hacemos un sorteo ponderado y aleatorio en directo. Cada participación confirmada cuenta como una opción: nadie tiene más posibilidades que nadie por pagar, porque no se paga. Publicamos la lista anonimizada de participaciones antes del sorteo y la grabación completa después.</p>
-                <h4>5. Ganadores y entrega</h4>
-                <p>Contactaremos con los ganadores por email; si en 7 días no responden, el premio pasa a un suplente sorteado en el mismo directo. Enviamos los premios con seguro en un plazo de 15 días desde la confirmación de la dirección.</p>
-                <h4 id="privacidad">6. Datos personales</h4>
-                <p>Usamos tus datos solo para gestionar este sorteo y los borramos al terminar, salvo que aceptes recibir novedades.</p>
-              </div>
-            </details>
-
-            <aside class="callout rules__notice" aria-label="Aviso">
-              <p><strong>Aviso:</strong> fechas, premios, cantidades y condiciones de esta página son datos de ejemplo y pueden cambiar antes de la publicación definitiva.</p>
-            </aside>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 7. Formulario de participación -->
-    <section id="participar" class="section section--ruled entry" aria-labelledby="entry-title">
-      <div class="container entry__grid">
-        <header class="section-head entry__head">
+    <!-- 7. Registro de participantes (compartido con sorteo.html vía localStorage) -->
+    <section id="participar" class="section section--ruled entry registry" aria-labelledby="entry-title">
+      <div class="container">
+        <header class="section-head">
           <p class="eyebrow section-head__index">§ 04</p>
-          <h2 id="entry-title">ENTRA EN EL SORTEO Nº 07</h2>
-          <p class="section-head__lead">Solo tardas un minuto. Revisa tu email al terminar para confirmar.</p>
+          <h2 id="entry-title">REGISTRO DE PARTICIPANTES</h2>
+          <p class="section-head__lead">Apunta a cada participante con su número de participaciones. La lista se guarda en este navegador y la usa el sorteo en directo.</p>
         </header>
 
-        <div class="entry__panel">
-          <!--
-            DEMO SIN BACKEND
-            El envío se simula en js/landing.js (función submitEntry).
-            Para conectar un servicio real (p. ej. Formspree):
-              1. Pon action="https://formspree.io/f/TU_ID" method="POST" en este <form>.
-              2. En submitEntry(), sustituye la simulación por un fetch(form.action,
-                 { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } }).
-              3. La comprobación de email duplicado debe hacerse también en el servidor.
-          -->
-          <form class="entry-form" id="entry-form" novalidate>
-            <fieldset class="entry-form__fieldset">
-              <legend class="visually-hidden">Datos de participación</legend>
-
+        <div class="registry__grid">
+          <div class="entry__panel registry__form-panel">
+            <form class="registry-form" id="registry-form" novalidate autocomplete="off">
               <div class="field">
-                <label class="field__label mono" for="f-nombre">Nombre <span class="field__req" aria-hidden="true">*</span></label>
-                <input class="field__input" id="f-nombre" name="nombre" type="text" autocomplete="name" placeholder="Tu nombre y apellidos" required aria-describedby="f-nombre-error">
-                <p class="field__error" id="f-nombre-error" hidden></p>
+                <label class="field__label mono" for="r-name">Nombre del participante</label>
+                <input class="field__input" id="r-name" name="name" type="text" maxlength="40" required aria-describedby="r-name-error">
+                <p class="field__error" id="r-name-error" hidden></p>
               </div>
-
               <div class="field">
-                <label class="field__label mono" for="f-email">Email <span class="field__req" aria-hidden="true">*</span></label>
-                <input class="field__input" id="f-email" name="email" type="email" autocomplete="email" inputmode="email" spellcheck="false" placeholder="tu@email.com" required aria-describedby="f-email-help f-email-error">
-                <p class="field__help" id="f-email-help">Aquí te avisaremos si ganas.</p>
-                <p class="field__error" id="f-email-error" hidden></p>
+                <label class="field__label mono" for="r-entries">Participaciones</label>
+                <input class="field__input mono registry-form__entries" id="r-entries" name="entries" type="number" inputmode="numeric" min="1" max="9999" step="1" value="1" required aria-describedby="r-entries-error">
+                <p class="field__error" id="r-entries-error" hidden></p>
               </div>
+              <button class="btn btn--primary btn--lg btn--block" type="submit">AÑADIR PARTICIPANTE</button>
+              <p class="visually-hidden" id="registry-status" role="status" aria-live="polite"></p>
+            </form>
+            <p class="registry__live"><a class="link-arrow mono" href="sorteo.html">Ir al sorteo en directo <span aria-hidden="true">→</span></a></p>
+          </div>
 
-              <div class="field">
-                <label class="field__label mono" for="f-nickname">Nickname</label>
-                <input class="field__input" id="f-nickname" name="nickname" type="text" autocomplete="nickname" placeholder="Cómo te conocen en la mesa" aria-describedby="f-nickname-help">
-                <p class="field__help" id="f-nickname-help">Opcional. Lo mostraremos en el directo si ganas.</p>
-              </div>
-
-              <div class="field field--check">
-                <div class="check">
-                  <input class="check__input" id="f-bases" name="bases" type="checkbox" required aria-describedby="f-bases-error">
-                  <label class="check__label" for="f-bases">He leído y acepto las <a href="#bases-completas">bases del sorteo</a> y la <a href="#privacidad">política de privacidad</a>. Confirmo que soy mayor de 18 años. <span class="field__req" aria-hidden="true">*</span></label>
-                </div>
-                <p class="field__error" id="f-bases-error" hidden></p>
-              </div>
-
-              <div class="field field--check">
-                <div class="check">
-                  <input class="check__input" id="f-avisos" name="avisos" type="checkbox">
-                  <label class="check__label" for="f-avisos">Quiero recibir avisos de próximos sorteos.</label>
-                </div>
-              </div>
-
-              <button class="btn btn--primary btn--lg btn--block entry-form__submit" type="submit">PARTICIPAR EN EL SORTEO</button>
-            </fieldset>
-
-            <p class="entry-form__closed mono" data-countdown-closed hidden>Participaciones cerradas</p>
-            <p class="entry-form__status visually-hidden" id="entry-form-status" role="status" aria-live="polite"></p>
-            <p class="entry-form__demo"><span class="mono">DEMO</span> · Este formulario todavía no envía datos a ningún servidor: la participación solo se guarda en este navegador.</p>
-          </form>
-
-          <div class="entry-success" id="entry-success" tabindex="-1" hidden>
-            <p class="entry-success__title display">¡Ya casi estás dentro!</p>
-            <p>Te hemos enviado un email a <strong data-success-email></strong>. Pulsa el enlace de confirmación y tu participación quedará registrada. Si no lo ves, mira en la carpeta de spam.</p>
-            <p>Nos vemos en el directo del 3 de febrero. ¡Suerte en el robo!</p>
-            <p class="entry-form__demo"><span class="mono">DEMO</span> · No se ha enviado ningún email real; la participación se ha guardado solo en este navegador.</p>
+          <div class="registry__list">
+            <p class="registry__summary mono"><span data-stat="players">0</span> participantes · <span data-stat="tickets">0</span> boletos</p>
+            <table class="registry-table">
+              <caption class="visually-hidden">Participantes registrados, participaciones y probabilidad de ganar el siguiente premio</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Participante</th>
+                  <th scope="col">Participaciones</th>
+                  <th scope="col">Probabilidad</th>
+                  <th scope="col"><span class="visually-hidden">Eliminar</span></th>
+                </tr>
+              </thead>
+              <tbody id="registry-body"></tbody>
+              <tfoot>
+                <tr>
+                  <th scope="row">Total</th>
+                  <td class="mono"><span data-stat="tickets">0</span> boletos</td>
+                  <td class="mono" data-stat="prob-total">—</td>
+                  <td></td>
+                </tr>
+              </tfoot>
+            </table>
+            <p class="registry__empty" id="registry-empty">Todavía no hay participantes. Añade el primero con el formulario.</p>
+            <p class="registry__note">La probabilidad es la de ganar el siguiente premio: boletos de la persona entre los boletos que siguen en el bombo.</p>
           </div>
         </div>
       </div>
@@ -554,20 +500,18 @@
     <div class="container site-footer__grid">
       <div class="site-footer__brand">
         <a class="brand brand--footer" href="#top">SORTILEGIO</a>
-        <p class="site-footer__tagline mono">Sorteos de cartas, hechos por la comunidad.</p>
-        <p class="site-footer__about">SORTILEGIO es un proyecto de jugadores para jugadores. Organizamos sorteos gratuitos de producto de Magic con reglas claras y resultados públicos.</p>
+        <p class="site-footer__tagline mono">Sorteo final del torneo.</p>
+        <p class="site-footer__about">10 cajas para mazos y 1 tapete de juego, sorteados entre los jugadores del torneo de forma gratuita, ponderada y en directo.</p>
       </div>
 
       <nav class="site-footer__nav" aria-label="Pie de página">
         <ul class="site-footer__links" role="list">
-          <li><a href="#hero">Sorteos activos</a></li>
-          <li><span class="site-footer__soon">Sorteos anteriores y ganadores <small class="mono">próximamente</small></span></li>
+          <li><a href="#premios">Premios</a></li>
           <li><a href="#como-participar">Cómo participar</a></li>
-          <li><a href="#bases-completas">Bases del sorteo</a></li>
-          <li><a href="#privacidad">Política de privacidad</a></li>
-          <li><a href="#aviso-legal">Aviso legal</a></li>
-          <li><span class="site-footer__soon">Contacto <small class="mono">próximamente</small></span></li>
+          <li><a href="#bases">Bases del sorteo</a></li>
+          <li><a href="#participar">Registro de participantes</a></li>
           <li><a href="sorteo.html">Sorteo en directo</a></li>
+          <li><a href="#aviso-legal">Aviso legal</a></li>
         </ul>
       </nav>
     </div>
