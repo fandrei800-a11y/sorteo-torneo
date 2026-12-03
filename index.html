@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sorteo del Torneo</title>
+  <meta name="description" content="Sorteo ponderado de premios para el final del torneo de Magic.">
+  <meta name="theme-color" content="#0d0b16">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230d0b16' stroke='%23d8b46a' stroke-width='3'/%3E%3Cpath d='M32 9l6 17 17 6-17 6-6 17-6-17-17-6 17-6z' fill='%23f3d999'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Cinzel:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <h1>Sorteo del Torneo</h1>
+    <div class="mana-pips" aria-hidden="true"><span class="w"></span><span class="u"></span><span class="b"></span><span class="r"></span><span class="g"></span></div>
+    <p class="subtitle">Cada partida cuenta: más participaciones, más opciones de premio.</p>
+    <nav class="quick-nav" aria-label="Secciones">
+      <a href="#players-panel">Jugadores</a>
+      <a href="#draw-panel">Sorteo</a>
+    </nav>
+  </header>
+
+  <main class="layout">
+    <!-- JUGADORES -->
+    <section class="panel" id="players-panel" aria-labelledby="players-title">
+      <div class="panel-head">
+        <h2 id="players-title">Jugadores</h2>
+        <button type="button" class="btn btn-ghost" id="undo-btn" disabled title="Deshacer la última acción">↶ Deshacer</button>
+      </div>
+
+      <form id="add-player-form" class="add-form" autocomplete="off">
+        <label for="player-name" class="visually-hidden">Nombre del jugador</label>
+        <input id="player-name" type="text" maxlength="40" placeholder="Nombre del jugador" required>
+        <button type="submit" class="btn btn-primary">Añadir</button>
+      </form>
+
+      <p class="rules">
+        <strong>Jugó</strong> +1 · <strong>Ganó</strong> +1 partida +2 extra · <strong>2.º</strong> +1 partida +1 extra
+      </p>
+
+      <p class="totals" id="totals"></p>
+
+      <ul class="player-list" id="player-list"></ul>
+      <p class="empty" id="players-empty">Aún no hay jugadores. Añade el primero arriba.</p>
+    </section>
+
+    <!-- SORTEO -->
+    <section class="panel" id="draw-panel" aria-labelledby="draw-title">
+      <div class="panel-head">
+        <h2 id="draw-title">Sorteo</h2>
+        <button type="button" class="btn btn-ghost" id="reset-draw-btn">Reiniciar sorteo</button>
+      </div>
+
+      <div class="stage" id="stage" aria-live="polite">
+        <div class="stage-arcane" aria-hidden="true">
+          <span class="ring ring-outer"></span>
+          <span class="ring ring-mana"></span>
+          <span class="ring ring-inner"></span>
+          <svg class="sigil" viewBox="0 0 100 100" focusable="false">
+            <polygon points="50,6 61,38 94,38 67,58 77,90 50,70 23,90 33,58 6,38 39,38" />
+            <circle cx="50" cy="50" r="20" />
+          </svg>
+        </div>
+        <div class="stage-burst" id="stage-burst" aria-hidden="true"></div>
+        <p class="stage-prize" id="stage-prize"></p>
+        <p class="stage-name" id="stage-name"></p>
+        <p class="stage-hint" id="stage-hint"></p>
+      </div>
+
+      <button type="button" class="btn btn-draw" id="draw-btn">Sortear siguiente premio</button>
+
+      <ol class="prize-list" id="prize-list"></ol>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <button type="button" class="btn btn-danger-ghost" id="reset-all-btn">Borrar todo</button>
+    <span>Los datos se guardan en este navegador.</span>
+  </footer>
+
+  <template id="player-tpl">
+    <li class="player">
+      <div class="player-main">
+        <span class="player-name"></span>
+        <span class="player-stats"></span>
+      </div>
+      <div class="player-score">
+        <span class="player-total"></span>
+        <span class="player-prob"></span>
+        <div class="prob-bar"><span></span></div>
+      </div>
+      <div class="player-actions">
+        <button type="button" class="btn btn-act" data-act="played">Jugó</button>
+        <button type="button" class="btn btn-act btn-win" data-act="won">Ganó</button>
+        <button type="button" class="btn btn-act btn-second" data-act="second">2.º</button>
+        <button type="button" class="btn btn-mini" data-act="plus" aria-label="Sumar 1">+1</button>
+        <button type="button" class="btn btn-mini" data-act="minus" aria-label="Restar 1">−1</button>
+        <button type="button" class="btn btn-mini btn-remove" data-act="remove" aria-label="Quitar jugador">✕</button>
+      </div>
+    </li>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
