@@ -1,0 +1,565 @@
+/* =====================================================================
+   SORTOEO — tokens.css
+   Sistema de diseño base: editorial táctil, papel + tinta + sello dorado.
+
+   Pegar en el <head> (antes de enlazar este archivo):
+
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+   Reglas: esquinas rectas (0px), sin sombras difusas (solo sombras
+   sólidas duras con blur 0), divisores 1px #D3CCB9.
+   ===================================================================== */
+
+/* ---------------------------------------------------------------------
+   1. TOKENS
+   --------------------------------------------------------------------- */
+:root {
+  /* Papel / tinta */
+  --color-paper:        #EFECE6;
+  --color-paper-warm:   #F2EDE2;
+  --color-paper-deep:   #E6E0D3;   /* superficies hundidas / hover sutil */
+  --color-ink:          #1A1918;
+  --color-ink-soft:     #4A4743;   /* texto secundario (contraste AA sobre papel) */
+  --color-cream:        #FAF7F2;
+
+  /* Acento CTA (sello / moneda) */
+  --color-accent:       #F5C736;
+  --color-accent-hover: #FFD453;
+  --color-accent-ink:   #1A1918;
+
+  /* Callouts (cuero) */
+  --color-leather:      rgba(104, 78, 56, 0.90);
+  --color-leather-solid:#684E38;
+  --color-leather-ink:  #FAF7F2;
+
+  /* Barra de anuncio */
+  --color-announce-bg:  #1A1918;
+  --color-announce-ink: #FAF7F2;
+
+  /* Divisores */
+  --color-rule:         #D3CCB9;
+
+  /* Maná (solo badges sutiles) */
+  --mana-w:    #F8F6F0;
+  --mana-u:    #2B5B84;
+  --mana-b:    #232120;
+  --mana-r:    #9E2A2B;
+  --mana-g:    #2D6A4F;
+  --mana-gold: #B6892C;
+
+  /* Tipografía */
+  --font-display: "Anton", "Oswald", "Bebas Neue", Impact, "Arial Narrow", sans-serif;
+  --font-mono:    "Space Mono", "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --font-body:    "Inter", "DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* Escala tipográfica fluida (≈ 360px → 1280px) */
+  --fs-xs:   clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);  /* 12 → 13 */
+  --fs-sm:   clamp(0.875rem, 0.85rem + 0.12vw, 0.9375rem); /* 14 → 15 */
+  --fs-base: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);      /* 16 → 17 */
+  --fs-md:   clamp(1.125rem, 1.06rem + 0.3vw, 1.25rem);    /* 18 → 20 */
+  --fs-lg:   clamp(1.375rem, 1.24rem + 0.6vw, 1.75rem);    /* 22 → 28 */
+  --fs-xl:   clamp(1.75rem, 1.5rem + 1.1vw, 2.5rem);       /* 28 → 40 */
+  --fs-2xl:  clamp(2.25rem, 1.8rem + 2vw, 3.5rem);         /* 36 → 56 */
+  --fs-3xl:  clamp(2.75rem, 2rem + 3.4vw, 5rem);           /* 44 → 80 */
+  --fs-hero: clamp(3.25rem, 2rem + 5.6vw, 7.5rem);         /* 52 → 120 */
+
+  --lh-display: 0.95;
+  --lh-tight:   1.2;
+  --lh-body:    1.6;
+
+  --tracking-display: 0.01em;
+  --tracking-eyebrow: 0.14em;
+  --tracking-mono:    0.02em;
+
+  /* Espaciado (base 4px) */
+  --space-1:  0.25rem;  /*   4 */
+  --space-2:  0.5rem;   /*   8 */
+  --space-3:  0.75rem;  /*  12 */
+  --space-4:  1rem;     /*  16 */
+  --space-5:  1.5rem;   /*  24 */
+  --space-6:  2rem;     /*  32 */
+  --space-7:  3rem;     /*  48 */
+  --space-8:  4rem;     /*  64 */
+  --space-9:  6rem;     /*  96 */
+  --space-10: 8rem;     /* 128 */
+  --space-section: clamp(4rem, 2.5rem + 6vw, 8rem);
+
+  /* Layout */
+  --content-max: 1200px;
+  --content-narrow: 720px;
+  --gutter: 16px;
+
+  /* Bordes */
+  --border-hair:   1px;
+  --border-cta:    1.5px;
+  --border-strong: 2px;
+  --rule:          var(--border-hair) solid var(--color-rule);
+  --rule-ink:      var(--border-hair) solid var(--color-ink);
+  --radius:        0px;
+
+  /* Sombra sólida dura (sin blur) — la única permitida */
+  --shadow-hard:    3px 3px 0 0 var(--color-ink);
+  --shadow-hard-lg: 5px 5px 0 0 var(--color-ink);
+
+  /* Movimiento */
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+  --ease:     cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  /* Textura de papel (ruido fino feTurbulence) */
+  --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.10 0 0 0 0 0.09 0 0 0 0 0.08 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.09'/%3E%3C/svg%3E");
+  --paper-fiber: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012 0.06' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0.40 0 0 0 0 0.30 0 0 0 0 0.20 0 0 0 0.6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)' opacity='0.05'/%3E%3C/svg%3E");
+
+  color-scheme: light;
+}
+
+/* ---------------------------------------------------------------------
+   2. RESET LIGERO
+   --------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  font-family: var(--font-body);
+  font-size: var(--fs-base);
+  line-height: var(--lh-body);
+  color: var(--color-ink);
+  background-color: var(--color-paper);
+  background-image: var(--paper-grain), var(--paper-fiber);
+  background-repeat: repeat, repeat;
+  background-size: 220px 220px, 600px 600px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  overflow-wrap: break-word;
+}
+
+ul[role="list"],
+ol[role="list"] {
+  list-style: none;
+  padding: 0;
+}
+
+/* ---------------------------------------------------------------------
+   3. BASE
+   --------------------------------------------------------------------- */
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 400; /* Anton ya es extra-negrita; Oswald fallback -> ver abajo */
+  text-transform: uppercase;
+  line-height: var(--lh-display);
+  letter-spacing: var(--tracking-display);
+  color: var(--color-ink);
+  text-wrap: balance;
+}
+
+h1 { font-size: var(--fs-3xl); }
+h2 { font-size: var(--fs-2xl); }
+h3 { font-size: var(--fs-lg); }
+
+h4,
+h5,
+h6 {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: var(--fs-md);
+  line-height: var(--lh-tight);
+}
+
+p {
+  max-width: 68ch;
+  text-wrap: pretty;
+}
+
+p + p {
+  margin-top: var(--space-4);
+}
+
+strong,
+b {
+  font-weight: 700;
+}
+
+small {
+  font-size: var(--fs-sm);
+}
+
+code,
+kbd,
+samp,
+pre {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+}
+
+a {
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: text-decoration-thickness var(--dur-fast) var(--ease),
+              background-color var(--dur-fast) var(--ease);
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+  background-color: rgba(245, 199, 54, 0.35);
+}
+
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px var(--color-accent); /* anillo sólido, sin blur */
+  border-radius: 0;
+}
+
+::selection {
+  background-color: var(--color-accent);
+  color: var(--color-ink);
+}
+
+hr {
+  border: 0;
+  border-top: var(--rule);
+}
+
+/* ---------------------------------------------------------------------
+   4. UTILIDADES
+   --------------------------------------------------------------------- */
+.container {
+  width: 100%;
+  max-width: calc(var(--content-max) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.container--narrow {
+  max-width: calc(var(--content-narrow) + var(--gutter) * 2);
+}
+
+@media (min-width: 768px) {
+  :root { --gutter: 32px; }
+}
+
+@media (min-width: 1200px) {
+  :root { --gutter: 48px; }
+}
+
+.section {
+  padding-block: var(--space-section);
+}
+
+.display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  line-height: var(--lh-display);
+  letter-spacing: var(--tracking-display);
+}
+
+.display--hero {
+  font-size: var(--fs-hero);
+}
+
+.mono {
+  font-family: var(--font-mono);
+  letter-spacing: var(--tracking-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-eyebrow);
+  line-height: 1.4;
+  color: var(--color-ink-soft);
+}
+
+.muted {
+  color: var(--color-ink-soft);
+}
+
+.divider {
+  display: block;
+  width: 100%;
+  height: 0;
+  border: 0;
+  border-top: var(--rule);
+  margin-block: var(--space-6);
+}
+
+.divider--ink {
+  border-top: var(--rule-ink);
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0 0 0 0) !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+/* Barra superior de anuncio */
+.announce {
+  background: var(--color-announce-bg);
+  color: var(--color-announce-ink);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  text-align: center;
+  padding: var(--space-2) var(--gutter);
+}
+
+.announce a {
+  color: var(--color-announce-ink);
+}
+
+.announce a:hover {
+  background-color: transparent;
+  color: var(--color-accent);
+}
+
+/* ---------------------------------------------------------------------
+   5. BOTONES
+   --------------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 48px;
+  padding: var(--space-3) var(--space-5);
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  line-height: 1.1;
+  text-decoration: none;
+  color: var(--color-ink);
+  background-color: transparent;
+  border: var(--border-cta) solid var(--color-ink);
+  border-radius: var(--radius);
+  box-shadow: none;
+  cursor: pointer;
+  user-select: none;
+  transition: transform var(--dur-fast) var(--ease),
+              box-shadow var(--dur-fast) var(--ease),
+              background-color var(--dur-fast) var(--ease),
+              color var(--dur-fast) var(--ease);
+}
+
+.btn:hover {
+  text-decoration: none;
+}
+
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Primario: sello dorado con sombra sólida dura al hover */
+.btn--primary {
+  background-color: var(--color-accent);
+  color: var(--color-accent-ink);
+}
+
+.btn--primary:hover {
+  background-color: var(--color-accent-hover);
+  transform: translate(-3px, -3px);
+  box-shadow: var(--shadow-hard);
+}
+
+.btn--primary:active {
+  transform: translate(0, 0);
+  box-shadow: none;
+  background-color: var(--color-accent);
+}
+
+/* Fantasma: contorno tinta, se rellena al hover */
+.btn--ghost {
+  background-color: transparent;
+  color: var(--color-ink);
+}
+
+.btn--ghost:hover {
+  background-color: var(--color-ink);
+  color: var(--color-cream);
+}
+
+.btn--ghost:active {
+  transform: translate(1px, 1px);
+}
+
+.btn--block {
+  display: flex;
+  width: 100%;
+}
+
+.btn--lg {
+  min-height: 56px;
+  padding: var(--space-4) var(--space-6);
+  font-size: var(--fs-base);
+}
+
+/* ---------------------------------------------------------------------
+   6. BADGES (tipo / maná)
+   --------------------------------------------------------------------- */
+.badge {
+  --badge-bg: transparent;
+  --badge-ink: var(--color-ink);
+  --badge-border: var(--color-ink);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 0.2em 0.6em;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  line-height: 1.4;
+  white-space: nowrap;
+  color: var(--badge-ink);
+  background-color: var(--badge-bg);
+  border: var(--border-hair) solid var(--badge-border);
+  border-radius: var(--radius);
+}
+
+.badge--w    { --badge-bg: var(--mana-w);    --badge-ink: var(--color-ink);   --badge-border: var(--color-rule); }
+.badge--u    { --badge-bg: var(--mana-u);    --badge-ink: var(--color-cream); --badge-border: var(--mana-u); }
+.badge--b    { --badge-bg: var(--mana-b);    --badge-ink: var(--color-cream); --badge-border: var(--mana-b); }
+.badge--r    { --badge-bg: var(--mana-r);    --badge-ink: var(--color-cream); --badge-border: var(--mana-r); }
+.badge--g    { --badge-bg: var(--mana-g);    --badge-ink: var(--color-cream); --badge-border: var(--mana-g); }
+.badge--gold { --badge-bg: var(--mana-gold); --badge-ink: var(--color-ink);   --badge-border: var(--mana-gold); }
+
+/* ---------------------------------------------------------------------
+   7. CALLOUT (anotación en cuero)
+   --------------------------------------------------------------------- */
+.callout {
+  position: relative;
+  padding: var(--space-5);
+  background-color: var(--color-leather);
+  color: var(--color-leather-ink);
+  border: var(--border-hair) solid var(--color-leather-solid);
+  border-radius: var(--radius);
+  font-size: var(--fs-sm);
+  line-height: 1.55;
+}
+
+.callout > * + * {
+  margin-top: var(--space-3);
+}
+
+.callout .eyebrow,
+.callout a,
+.callout h1,
+.callout h2,
+.callout h3 {
+  color: var(--color-leather-ink);
+}
+
+.callout a:hover {
+  background-color: rgba(250, 247, 242, 0.15);
+}
+
+.callout :focus-visible {
+  outline-color: var(--color-leather-ink);
+}
+
+/* ---------------------------------------------------------------------
+   8. MOVIMIENTO REDUCIDO
+   --------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .btn--primary:hover,
+  .btn--ghost:active {
+    transform: none;
+  }
+}

@@ -1,0 +1,588 @@
+/* =====================================================================
+   SORTILEGIO — showcase.css
+   Componente PrizeAnatomyShowcase (.pas) en la columna derecha del hero.
+   Depende de css/tokens.css. Mobile-first; desktop (3 + 3 etiquetas con
+   líneas conectoras) desde 960px, igual que la rejilla del hero.
+
+   Estados que añade js/showcase.js sobre .pas__body:
+     .is-wired    -> líneas SVG calculadas (oculta el fallback CSS)
+     .has-active  -> hay una etiqueta activa (atenúa el resto)
+   y sobre etiqueta / pieza / línea: .is-active
+   ===================================================================== */
+
+.pas {
+  --pas-leather: #684E38;
+  --pas-leather-active: #54402E;
+  --pas-wire-active: #2E2219;
+  --pas-gap: clamp(16px, 2vw, 28px);
+  display: grid;
+  gap: var(--space-5);
+  min-width: 0;
+}
+
+/* ---------------------------------------------------------------------
+   Cabecera
+   --------------------------------------------------------------------- */
+.pas__head {
+  display: grid;
+  gap: var(--space-1);
+  padding-bottom: var(--space-3);
+  border-bottom: var(--rule);
+}
+
+.pas__kicker {
+  color: var(--color-ink);
+}
+
+.pas__lede {
+  font-size: var(--fs-sm);
+  color: var(--color-ink-soft);
+}
+
+.pas__head p + p {
+  margin-top: 0; /* anula el p + p global; el espaciado lo da el gap */
+}
+
+.pas__hint {
+  display: none;
+  font-size: var(--fs-xs);
+  color: var(--color-ink-soft);
+}
+
+.js .pas__hint {
+  display: block;
+}
+
+/* ---------------------------------------------------------------------
+   Cuerpo: composición + etiquetas (móvil: apilado)
+   --------------------------------------------------------------------- */
+.pas__body {
+  position: relative;
+  display: grid;
+  gap: var(--space-5);
+  min-width: 0;
+}
+
+.pas__stage {
+  position: relative;
+  width: 100%;
+  max-width: 640px;
+  margin-inline: auto;
+  aspect-ratio: 5 / 4;
+}
+
+.pas__wires {
+  display: none;
+}
+
+/* ---------------------------------------------------------------------
+   Playmat (pieza 6, fondo de la composición)
+   --------------------------------------------------------------------- */
+.pas__mat {
+  --mx: 53%;
+  --my: calc(100% - 8px);
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-color: #24211F;
+  border: 1px solid var(--color-ink);
+  pointer-events: none;
+  transition: background-color var(--dur-base) var(--ease);
+}
+
+.pas__mat::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px dashed rgba(245, 199, 54, 0.55);
+  transition: border-color var(--dur-base) var(--ease);
+}
+
+.pas__mat-art {
+  position: absolute;
+  top: 6%;
+  left: 6%;
+  width: 88%;
+  height: 88%;
+}
+
+.pas__mat-tag {
+  position: absolute;
+  left: var(--mx);
+  top: var(--my);
+  z-index: 1;
+  width: 42px;
+  height: 18px;
+  transform: translate(-50%, -50%);
+  background-color: var(--pas-leather);
+  border: 1px solid var(--color-ink);
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+/* Zona táctil ampliada */
+.pas__mat-tag::before {
+  content: "";
+  position: absolute;
+  inset: -10px;
+}
+
+.pas__mat-tag .pas__anchor {
+  --ax: 50%;
+  --ay: 50%;
+}
+
+.pas__mat.is-active::before {
+  border: 2px solid var(--color-accent);
+}
+
+.pas__mat.is-active .pas__mat-tag {
+  background-color: var(--color-accent);
+}
+
+/* ---------------------------------------------------------------------
+   Piezas del lote
+   --------------------------------------------------------------------- */
+.pas__piece {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--w);
+  aspect-ratio: var(--ar);
+  transform: rotate(var(--rot, 0deg));
+  cursor: pointer;
+  transition: opacity var(--dur-base) var(--ease),
+              filter var(--dur-base) var(--ease);
+}
+
+.pas__piece > svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* Posiciones en móvil (escenario 5:4) */
+#pas-piece-box        { --x: 4%;  --y: 5%;   --w: 44%; --ar: 140 / 110; z-index: 1; }
+#pas-piece-mythic     { --x: 40%; --y: 7.5%; --w: 24%; --ar: 126 / 176; --rot: 7deg;  z-index: 3; }
+#pas-piece-borderless { --x: 69%; --y: 10%;  --w: 24%; --ar: 126 / 176; --rot: -5deg; z-index: 2; }
+#pas-piece-deck       { --x: 58%; --y: 56%;  --w: 26%; --ar: 110 / 130; z-index: 2; }
+#pas-piece-dice       { --x: 8%;  --y: 59%;  --w: 40%; --ar: 160 / 100; z-index: 2; }
+
+/* Punto exacto de cada pieza al que apunta su etiqueta */
+#pas-piece-box .pas__anchor        { --ax: 12%; --ay: 62%; }
+#pas-piece-mythic .pas__anchor     { --ax: 78%; --ay: 30%; }
+#pas-piece-borderless .pas__anchor { --ax: 22%; --ay: 38%; }
+#pas-piece-deck .pas__anchor       { --ax: 80%; --ay: 58%; }
+#pas-piece-dice .pas__anchor       { --ax: 24%; --ay: 52%; }
+
+.pas__piece.is-active {
+  filter: drop-shadow(3px 3px 0 var(--color-ink)); /* sombra sólida, blur 0 */
+}
+
+.pas__body.has-active .pas__piece:not(.is-active) {
+  opacity: 0.72;
+}
+
+/* Brillo holográfico sutil */
+.pas__foil {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: linear-gradient(115deg,
+    rgba(255, 255, 255, 0) 30%,
+    rgba(245, 199, 54, 0.5) 42%,
+    rgba(130, 190, 215, 0.4) 50%,
+    rgba(210, 130, 170, 0.32) 58%,
+    rgba(255, 255, 255, 0) 70%);
+  background-size: 260% 260%;
+  background-position: 100% 50%;
+  mix-blend-mode: screen;
+  opacity: 0.55;
+  animation: pas-holo 7s var(--ease) infinite alternate;
+  transition: opacity var(--dur-base) var(--ease);
+}
+
+.pas__foil--soft {
+  opacity: 0.3;
+  animation-duration: 9s;
+  animation-delay: -3s;
+}
+
+.pas__piece.is-active .pas__foil {
+  opacity: 0.85;
+}
+
+@keyframes pas-holo {
+  from { background-position: 100% 50%; }
+  to   { background-position: 0% 50%; }
+}
+
+/* Marcadores numerados (móvil y fallback sin JS) */
+.pas__anchor {
+  position: absolute;
+  left: var(--ax);
+  top: var(--ay);
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 18px;
+  transform: translate(-50%, -50%) rotate(calc(-1 * var(--rot, 0deg)));
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--color-accent);
+  background-color: var(--color-ink);
+  border: 1px solid var(--color-accent);
+  pointer-events: none;
+  transition: background-color var(--dur-fast) var(--ease),
+              color var(--dur-fast) var(--ease);
+}
+
+.pas__anchor::after {
+  content: attr(data-n);
+}
+
+.is-active .pas__anchor {
+  color: var(--color-ink);
+  background-color: var(--color-accent);
+  border-color: var(--color-ink);
+}
+
+/* ---------------------------------------------------------------------
+   Etiquetas (callouts)
+   --------------------------------------------------------------------- */
+.pas__list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4) var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pas__item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-width: 0;
+  transition: opacity var(--dur-base) var(--ease);
+}
+
+.pas__icon {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: var(--pas-leather);
+  stroke-width: 1.5;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+  transition: stroke var(--dur-fast) var(--ease);
+}
+
+.pas__icon .pas__icon-fill {
+  fill: var(--pas-leather);
+  stroke: none;
+}
+
+.pas__box {
+  position: relative;
+  width: 100%;
+  color: var(--color-leather-ink);
+  background-color: var(--pas-leather);
+  border: 1px solid var(--pas-leather);
+  transition: background-color var(--dur-base) var(--ease),
+              box-shadow var(--dur-base) var(--ease),
+              border-color var(--dur-base) var(--ease);
+}
+
+.pas__btn {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  text-align: inherit;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+}
+
+.pas__num {
+  flex: none;
+  margin-top: 1px;
+  padding: 3px 5px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--color-accent);
+  background-color: var(--color-ink);
+}
+
+.pas__text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.pas__title {
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.pas__detail {
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: rgba(250, 247, 242, 0.88);
+}
+
+.pas__extra {
+  max-width: none;
+  margin: 0;
+  padding: 8px 12px 10px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--color-accent);
+  border-top: 1px solid rgba(250, 247, 242, 0.25);
+  animation: pas-fade var(--dur-base) var(--ease);
+}
+
+/* Con JS el detalle extra solo se ve en la etiqueta activa
+   (sin JS se muestra siempre). */
+.js .pas__item:not(.is-active) .pas__extra {
+  display: none;
+}
+
+@keyframes pas-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* Activa */
+.pas__item.is-active .pas__box {
+  background-color: var(--pas-leather-active);
+  border-color: var(--color-ink);
+  box-shadow: 3px 3px 0 0 var(--color-ink);
+}
+
+.pas__item.is-active .pas__icon {
+  stroke: var(--pas-wire-active);
+}
+
+.pas__item.is-active .pas__icon .pas__icon-fill {
+  fill: var(--pas-wire-active);
+}
+
+.pas__body.has-active .pas__item:not(.is-active) {
+  opacity: 0.55;
+}
+
+/* Sin JS: realce básico por CSS */
+html:not(.js) .pas__item:hover .pas__box,
+html:not(.js) .pas__item:focus-within .pas__box {
+  background-color: var(--pas-leather-active);
+  box-shadow: 3px 3px 0 0 var(--color-ink);
+}
+
+@media (min-width: 600px) {
+  .pas__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------------------------------------------------------------------
+   Desktop: 3 etiquetas a cada lado + líneas conectoras
+   --------------------------------------------------------------------- */
+@media (min-width: 960px) {
+  .pas__body {
+    --pas-cols: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1fr);
+    grid-template-columns: var(--pas-cols);
+    column-gap: var(--pas-gap);
+    row-gap: 0;
+  }
+
+  .pas__stage {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: center;
+    z-index: 1;
+    max-width: none;
+    aspect-ratio: 4 / 9;
+  }
+
+  .pas__wires {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  .pas__body:not(.is-wired) .pas__wires {
+    visibility: hidden;
+  }
+
+  .pas__wires path {
+    fill: none;
+    stroke: var(--pas-leather);
+    stroke-width: 1;
+    stroke-linejoin: miter;
+    transition: stroke var(--dur-base) var(--ease),
+                stroke-width var(--dur-base) var(--ease),
+                opacity var(--dur-base) var(--ease);
+  }
+
+  .pas__wires path.is-active {
+    stroke: var(--pas-wire-active);
+    stroke-width: 2;
+  }
+
+  .pas__body.has-active .pas__wires path:not(.is-active) {
+    opacity: 0.35;
+  }
+
+  .pas__list {
+    position: relative;
+    z-index: 3;
+    grid-column: 1 / -1;
+    grid-row: 1;
+    grid-template-columns: var(--pas-cols);
+    grid-template-rows: repeat(3, 1fr);
+    gap: var(--space-4) var(--pas-gap);
+    pointer-events: none;
+  }
+
+  .pas__item {
+    align-self: center;
+    pointer-events: auto;
+  }
+
+  .pas__item[data-side="left"] {
+    grid-column: 1;
+    align-items: flex-end;
+    text-align: right;
+  }
+
+  .pas__item[data-side="left"] .pas__btn {
+    flex-direction: row-reverse;
+  }
+
+  .pas__item[data-side="right"] {
+    grid-column: 3;
+  }
+
+  .pas__item:nth-child(1),
+  .pas__item:nth-child(2) { grid-row: 1; }
+  .pas__item:nth-child(3),
+  .pas__item:nth-child(4) { grid-row: 2; }
+  .pas__item:nth-child(5),
+  .pas__item:nth-child(6) { grid-row: 3; }
+
+  .pas__btn {
+    padding: 10px;
+  }
+
+  .pas__extra {
+    padding: 7px 10px 9px;
+  }
+
+  /* Con líneas JS: sin números, el punto exacto es un rombo */
+  .pas__body.is-wired .pas__num {
+    display: none;
+  }
+
+  .pas__body.is-wired .pas__anchor {
+    width: 9px;
+    height: 9px;
+    transform: translate(-50%, -50%) rotate(45deg);
+    background-color: var(--color-accent);
+    border: 1.5px solid var(--color-ink);
+  }
+
+  .pas__body.is-wired .pas__anchor::after {
+    content: none;
+  }
+
+  .pas__body.is-wired .is-active .pas__anchor {
+    width: 12px;
+    height: 12px;
+    background-color: var(--color-accent);
+    border-width: 2px;
+  }
+
+  /* Fallback sin JS: conector corto horizontal hasta el borde de la
+     composición; los números enlazan etiqueta y pieza. */
+  .pas__body:not(.is-wired) .pas__box::after {
+    content: "";
+    position: absolute;
+    top: 20px;
+    width: var(--pas-gap);
+    border-top: 1px solid var(--pas-leather);
+  }
+
+  .pas__body:not(.is-wired) [data-side="left"] .pas__box::after {
+    left: 100%;
+  }
+
+  .pas__body:not(.is-wired) [data-side="right"] .pas__box::after {
+    right: 100%;
+  }
+
+  /* Posiciones en desktop (escenario 4:9) */
+  #pas-piece-box        { --x: 6%;  --y: 3.6%;  --w: 72%; }
+  #pas-piece-mythic     { --x: 50%; --y: 17.8%; --w: 42%; }
+  #pas-piece-borderless { --x: 6%;  --y: 42.7%; --w: 44%; --rot: -6deg; }
+  #pas-piece-deck       { --x: 54%; --y: 49.8%; --w: 40%; }
+  #pas-piece-dice       { --x: 8%;  --y: 73.8%; --w: 62%; }
+
+  .pas__mat {
+    --mx: 84%;
+  }
+}
+
+@media (min-width: 960px) and (max-width: 1139px) {
+  .pas__title {
+    font-size: 0.8125rem;
+  }
+
+  .pas__detail {
+    font-size: 0.75rem;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   Movimiento reducido
+   --------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .pas__foil {
+    animation: none;
+    background-position: 50% 50%;
+  }
+
+  .pas__extra {
+    animation: none;
+  }
+
+  .pas__piece,
+  .pas__item,
+  .pas__box,
+  .pas__anchor,
+  .pas__icon,
+  .pas__mat,
+  .pas__mat::before,
+  .pas__wires path {
+    transition: none;
+  }
+}
