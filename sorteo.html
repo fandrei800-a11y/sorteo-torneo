@@ -17,9 +17,9 @@
   <header class="app-header">
     <h1>Sorteo del Torneo</h1>
     <div class="mana-pips" aria-hidden="true"><span class="w"></span><span class="u"></span><span class="b"></span><span class="r"></span><span class="g"></span></div>
-    <p class="subtitle">Cada partida cuenta: más participaciones, más opciones de premio.</p>
+    <p class="subtitle">10 cajas para mazos y un tapete como premio gordo. Más participaciones, más opciones.</p>
     <nav class="quick-nav" aria-label="Secciones">
-      <a href="#players-panel">Jugadores</a>
+      <a href="#players-panel">Participantes</a>
       <a href="#draw-panel">Sorteo</a>
     </nav>
   </header>
@@ -28,24 +28,26 @@
     <!-- JUGADORES -->
     <section class="panel" id="players-panel" aria-labelledby="players-title">
       <div class="panel-head">
-        <h2 id="players-title">Jugadores</h2>
+        <h2 id="players-title">Participantes</h2>
         <button type="button" class="btn btn-ghost" id="undo-btn" disabled title="Deshacer la última acción">↶ Deshacer</button>
       </div>
 
       <form id="add-player-form" class="add-form" autocomplete="off">
-        <label for="player-name" class="visually-hidden">Nombre del jugador</label>
-        <input id="player-name" type="text" maxlength="40" placeholder="Nombre del jugador" required>
+        <label for="player-name" class="visually-hidden">Nombre del participante</label>
+        <input id="player-name" type="text" maxlength="40" placeholder="Nombre" required>
+        <label for="player-entries" class="visually-hidden">Número de participaciones</label>
+        <input id="player-entries" class="entries-input" type="number" inputmode="numeric" min="1" max="9999" step="1" value="1" required title="Participaciones">
         <button type="submit" class="btn btn-primary">Añadir</button>
       </form>
 
       <p class="rules">
-        <strong>Jugó</strong> +1 · <strong>Ganó</strong> +1 partida +2 extra · <strong>2.º</strong> +1 partida +1 extra
+        Cada participación es una papeleta: más participaciones, más opciones. Quien gana un premio sale del bombo.
       </p>
 
       <p class="totals" id="totals"></p>
 
       <ul class="player-list" id="player-list"></ul>
-      <p class="empty" id="players-empty">Aún no hay jugadores. Añade el primero arriba.</p>
+      <p class="empty" id="players-empty">Aún no hay participantes. Añade el primero arriba.</p>
     </section>
 
     <!-- SORTEO -->
@@ -94,13 +96,15 @@
         <div class="prob-bar"><span></span></div>
       </div>
       <div class="player-actions">
-        <button type="button" class="btn btn-act" data-act="played">Jugó</button>
-        <button type="button" class="btn btn-act btn-win" data-act="won">Ganó</button>
-        <button type="button" class="btn btn-act btn-second" data-act="second">2.º</button>
-        <button type="button" class="btn btn-mini" data-act="plus" aria-label="Sumar 1">+1</button>
-        <button type="button" class="btn btn-mini" data-act="minus" aria-label="Restar 1">−1</button>
-        <button type="button" class="btn btn-mini btn-remove" data-act="remove" aria-label="Quitar jugador">✕</button>
+        <button type="button" class="btn btn-act" data-act="edit">Editar</button>
+        <button type="button" class="btn btn-mini btn-remove" data-act="remove" aria-label="Borrar participante">✕</button>
       </div>
+      <form class="player-edit" hidden autocomplete="off">
+        <input class="edit-name" type="text" maxlength="40" required aria-label="Nombre">
+        <input class="edit-entries entries-input" type="number" inputmode="numeric" min="1" max="9999" step="1" required aria-label="Participaciones">
+        <button type="submit" class="btn btn-primary">Guardar</button>
+        <button type="button" class="btn btn-ghost" data-act="cancel">Cancelar</button>
+      </form>
     </li>
   </template>
 

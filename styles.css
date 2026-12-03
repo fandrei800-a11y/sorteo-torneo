@@ -333,6 +333,8 @@ button, input { font: inherit; color: inherit; }
   gap: 10px;
 }
 
+.add-form #player-entries { flex: 0 0 84px; padding: 0 8px; }
+
 .add-form input {
   flex: 1 1 auto;
   min-width: 0;
@@ -496,29 +498,44 @@ button, input { font: inherit; color: inherit; }
 .player-actions {
   grid-area: actions;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr)) repeat(3, 44px);
+  grid-template-columns: minmax(0, 1fr) 44px;
   gap: 6px;
 }
 
+/* Edición en línea de un participante */
+.player.is-editing .player-main,
+.player.is-editing .player-score,
+.player.is-editing .player-actions { display: none; }
+
+.player-edit {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 84px;
+  gap: 8px;
+}
+.player-edit .btn { min-height: 44px; }
+
+.player-edit input {
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line);
+  background: rgba(8, 7, 14, 0.55);
+  font-size: 1.05rem;
+}
+.player-edit input:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px rgba(216, 180, 106, 0.25); }
+
+/* Campo numérico de participaciones */
+.entries-input {
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  -moz-appearance: textfield;
+}
+.entries-input::-webkit-outer-spin-button,
+.entries-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+
 .btn-act { padding: 0 8px; min-height: 42px; font-size: 0.95rem; }
-
-.btn-win {
-  background: linear-gradient(180deg, #f1d38b, var(--gold) 55%, #a8823c);
-  border-color: #f6e2ae;
-  color: #2a1d08;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
-}
-.btn-win:hover:not(:disabled) { background: linear-gradient(180deg, #fbe5ad, #e9c67c 55%, #b88f43); border-color: #fff0c6; }
-
-.btn-second {
-  background: linear-gradient(180deg, #eef1f5, var(--silver) 55%, var(--silver-deep));
-  border-color: #f2f4f7;
-  color: #1d2129;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
-}
-.btn-second:hover:not(:disabled) { background: linear-gradient(180deg, #ffffff, #dde1e7 55%, #959dab); border-color: #fff; }
-
-.btn-act[data-act="played"] { background: #2e2843; }
 
 .btn-mini {
   padding: 0;
@@ -979,45 +996,29 @@ button, input { font: inherit; color: inherit; }
   box-shadow: 0 0 0 2px rgba(13, 11, 22, 0.9), 0 0 0 3px rgba(216, 180, 106, 0.5), 0 0 10px color-mix(in srgb, var(--mana) 45%, transparent);
 }
 
-.prize-input {
+.prize-name {
   grid-area: name;
-  width: 100%;
   min-width: 0;
-  min-height: 40px;
-  padding: 4px 8px;
-  margin: 0 -8px;
-  width: calc(100% + 16px);
-  border: 1px solid transparent;
-  border-radius: 8px;
-  background:
-    linear-gradient(90deg, rgba(216, 180, 106, 0.35) 50%, transparent 50%) left calc(100% - 6px) / 6px 1px repeat-x;
-  background-clip: padding-box;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
   color: var(--text);
-  font-size: 1rem; /* evita zoom en iOS */
+  font-size: 1rem;
   font-weight: 500;
-  text-overflow: ellipsis;
-  cursor: text;
-  transition: background-color 0.15s, border-color 0.15s, box-shadow 0.15s;
 }
 
-.prize-input:hover:not(:disabled) {
-  background-color: rgba(216, 180, 106, 0.06);
-  border-color: rgba(216, 180, 106, 0.25);
-}
-
-.prize-input:focus,
-.prize-input:focus-visible {
-  outline: none;
-  background: rgba(8, 7, 14, 0.85);
-  border-color: var(--gold);
-  box-shadow: 0 0 0 3px rgba(216, 180, 106, 0.25);
-}
-
-.prize-input:disabled {
-  cursor: default;
-  opacity: 1;
-  color: var(--text);
-  -webkit-text-fill-color: currentColor;
+.prize-tag {
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(243, 217, 153, 0.55);
+  background: rgba(216, 180, 106, 0.14);
+  color: var(--gold-bright);
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .prize-winner {
@@ -1045,7 +1046,7 @@ button, input { font: inherit; color: inherit; }
   box-shadow: 0 0 0 1px rgba(216, 180, 106, 0.25), 0 0 18px rgba(216, 180, 106, 0.15);
 }
 .prize.is-next .prize-num { animation: num-glow 2s ease-in-out infinite; }
-.prize.is-next .prize-input:not(:focus) { color: var(--parchment); font-weight: 700; }
+.prize.is-next .prize-name { color: var(--parchment); font-weight: 700; }
 
 @keyframes num-glow {
   50% { box-shadow: 0 0 0 2px rgba(13, 11, 22, 0.9), 0 0 0 3px var(--gold-bright), 0 0 18px var(--mana); }
@@ -1056,11 +1057,33 @@ button, input { font: inherit; color: inherit; }
   background: linear-gradient(90deg, rgba(243, 217, 153, 0.07), transparent 60%), rgba(13, 11, 22, 0.4);
   border-color: rgba(243, 217, 153, 0.3);
 }
-.prize.is-won .prize-input:not(:focus) {
-  color: var(--muted);
-  background-image: none;
-}
+.prize.is-won .prize-name { color: var(--muted); }
 .prize.is-won .prize-num { filter: saturate(0.7); }
+
+/* Premio gordo: el tapete, último del sorteo */
+.prize.is-grand {
+  --mana: var(--gold-bright);
+  margin-top: 6px;
+  min-height: 60px;
+  border-color: rgba(243, 217, 153, 0.45);
+  background:
+    linear-gradient(90deg, rgba(216, 180, 106, 0.18), rgba(216, 180, 106, 0.04) 70%),
+    rgba(13, 11, 22, 0.6);
+}
+.prize.is-grand .prize-num { font-size: 1.1rem; }
+.prize.is-grand .prize-name { font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; color: var(--parchment); }
+.prize.is-grand.is-won .prize-name { color: var(--muted); }
+
+.stage.is-grand {
+  border-color: var(--gold-bright);
+  box-shadow: 0 0 0 1px rgba(243, 217, 153, 0.5), 0 0 40px rgba(216, 180, 106, 0.35), inset 0 0 60px rgba(216, 180, 106, 0.12);
+}
+.stage.is-grand .stage-prize { color: var(--gold-bright); }
+.stage.is-grand.is-revealed .stage-name { font-size: clamp(2.2rem, 9.5vw, 3.8rem); }
+
+.btn-draw.is-grand {
+  box-shadow: 0 0 0 2px rgba(243, 217, 153, 0.55), 0 0 28px rgba(216, 180, 106, 0.45);
+}
 
 /* ---------- Pie ---------- */
 
@@ -1092,8 +1115,8 @@ button, input { font: inherit; color: inherit; }
   .panel-head h2 { font-size: 1.2rem; }
 
   .player { padding: 12px 10px 12px 14px; gap: 10px; }
-  .player-actions { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .btn-mini { min-width: 0; }
+  .add-form #player-entries { flex-basis: 68px; }
+  .add-form .btn { padding: 0 14px; }
 
   .stage { min-height: 240px; padding: 24px 12px; }
 

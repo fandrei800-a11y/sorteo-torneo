@@ -4,23 +4,34 @@
    Sorteo del Torneo — lógica (estado, puntuación, sorteo)
    ============================================================ */
 
-const STORAGE_KEY = 'sorteo-torneo-v1';
+const STORAGE_KEY = 'sorteo-torneo-v2';
+const LEGACY_KEY = 'sorteo-torneo-v1';
 const UNDO_LIMIT = 100;
-const PRIZE_COUNT = 10;
+const MAX_ENTRIES = 9999;
 
-const POINTS = { played: 1, won: 2, second: 1 };
+/* Premios fijos: 10 cajas para mazos y, al final, el tapete (premio gordo). */
+const DECK_BOXES = 10;
+const PRIZES = [
+  ...Array.from({ length: DECK_BOXES }, (_, i) => ({ id: `caja-${i + 1}`, name: 'Caja para mazos', grand: false })),
+  { id: 'tapete', name: 'Tapete', grand: true },
+];
 
-function defaultPrizes() {
-  return Array.from({ length: PRIZE_COUNT }, (_, i) => ({
-    id: uid(),
-    name: `Premio ${i + 1}`,
-    winnerId: null,
-    winnerName: null,
-  }));
+function freshPrizes() {
+  return PRIZES.map(z => ({ id: z.id, winnerId: null, winnerName: null }));
+}
+
+function prizeInfo(z) {
+  return PRIZES.find(x => x.id === z.id);
 }
 
 function uid() {
   return Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+}
+
+function clampEntries(n) {
+  n = Math.floor(Number(n));
+  if (!Number.isFinite(n)) return 0;
+  return Math.min(MAX_ENTRIES, Math.max(0, n));
 }
 
 /* ---------- Estado ---------- */
@@ -28,6 +39,7 @@ function uid() {
 let state = load();
 let undoStack = [];
 let drawing = false;
+let editingId = null;
 
 function load() {
   try {
@@ -35,14 +47,30 @@ function load() {
     if (raw) {
       const data = JSON.parse(raw);
       if (Array.isArray(data.players) && Array.isArray(data.prizes)) {
-        while (data.prizes.length < PRIZE_COUNT) {
-          data.prizes.push({ id: uid(), name: `Premio ${data.prizes.length + 1}`, winnerId: null, winnerName: null });
-        }
+        // Asegura que los premios coinciden con la lista fija, conservando ganadores.
+        data.prizes = PRIZES.map(z => {
+          const old = data.prizes.find(x => x.id === z.id);
+          return { id: z.id, winnerId: old ? old.winnerId : null, winnerName: old ? old.winnerName : null };
+        });
+        data.players = data.players.map(p => ({ id: p.id, name: String(p.name), entries: clampEntries(p.entries) }));
         return data;
       }
     }
+    // Migración desde la versión anterior (Jugó/Ganó/2.º): conserva nombres y total.
+    const legacy = localStorage.getItem(LEGACY_KEY);
+    if (legacy) {
+      const old = JSON.parse(legacy);
+      if (Array.isArray(old.players)) {
+        const players = old.players.map(p => ({
+          id: p.id || uid(),
+          name: String(p.name),
+          entries: clampEntries((p.played || 0) + 2 * (p.won || 0) + (p.second || 0) + (p.manual || 0)),
+        }));
+        return { players, prizes: freshPrizes() };
+      }
+    }
   } catch (e) { /* almacenamiento no disponible o corrupto */ }
-  return { players: [], prizes: defaultPrizes() };
+  return { players: [], prizes: freshPrizes() };
 }
 
 function save() {
@@ -64,15 +92,16 @@ function undo() {
   if (!undoStack.length || drawing) return;
   state = JSON.parse(undoStack.pop());
   setStage('', '', '');
-  $('#stage').classList.remove('is-revealed');
+  $('#stage').classList.remove('is-revealed', 'is-grand');
+  editingId = null;
   save();
   render();
 }
 
-/* ---------- Puntuación ---------- */
+/* ---------- Participaciones ---------- */
 
 function total(p) {
-  return Math.max(0, p.played * POINTS.played + p.won * POINTS.won + p.second * POINTS.second + p.manual);
+  return clampEntries(p.entries);
 }
 
 function winnerIds() {
@@ -111,32 +140,71 @@ function weightedPick(players) {
 
 /* ---------- Acciones ---------- */
 
-function addPlayer(name) {
+function nameTaken(name, exceptId) {
+  const n = name.toLowerCase();
+  return state.players.some(p => p.id !== exceptId && p.name.toLowerCase() === n);
+}
+
+function addPlayer(name, entries) {
   name = name.trim();
-  if (!name) return;
-  if (state.players.some(p => p.name.toLowerCase() === name.toLowerCase())) {
-    alert(`Ya existe un jugador llamado «${name}».`);
-    return;
-  }
-  mutate(s => s.players.push({ id: uid(), name, played: 0, won: 0, second: 0, manual: 0 }));
+  entries = clampEntries(entries);
+  if (!name || drawing) return false;
+  if (entries < 1) { alert('El número de participaciones debe ser 1 o más.'); return false; }
+  if (nameTaken(name)) { alert(`Ya existe un participante llamado «${name}».`); return false; }
+  mutate(s => s.players.push({ id: uid(), name, entries }));
+  return true;
+}
+
+function updatePlayer(id, name, entries) {
+  const p = state.players.find(x => x.id === id);
+  if (!p || drawing) return false;
+  name = name.trim();
+  entries = clampEntries(entries);
+  if (!name) return false;
+  if (entries < 1) { alert('El número de participaciones debe ser 1 o más.'); return false; }
+  if (nameTaken(name, id)) { alert(`Ya existe un participante llamado «${name}».`); return false; }
+  editingId = null;
+  if (name === p.name && entries === p.entries) { render(); return true; }
+  mutate(s => {
+    const q = s.players.find(x => x.id === id);
+    q.name = name;
+    q.entries = entries;
+    // Mantiene el nombre del ganador al día en los premios ya sorteados.
+    s.prizes.forEach(z => { if (z.winnerId === id) z.winnerName = name; });
+  });
+  return true;
 }
 
 function playerAction(id, act) {
   const p = state.players.find(x => x.id === id);
   if (!p || drawing) return;
   switch (act) {
-    case 'played': mutate(() => { p.played++; }); break;
-    case 'won':    mutate(() => { p.played++; p.won++; }); break;
-    case 'second': mutate(() => { p.played++; p.second++; }); break;
-    case 'plus':   mutate(() => { p.manual++; }); break;
-    case 'minus':
-      if (total(p) > 0) mutate(() => { p.manual--; });
-      break;
-    case 'remove':
-      if (confirm(`¿Quitar a ${p.name}?`)) {
-        mutate(s => { s.players = s.players.filter(x => x.id !== id); });
+    case 'edit':
+      editingId = id;
+      render();
+      {
+        const input = document.querySelector(`.player[data-id="${CSS.escape(id)}"] .edit-name`);
+        if (input) { input.focus(); input.select(); }
       }
       break;
+    case 'cancel':
+      editingId = null;
+      render();
+      break;
+    case 'remove': {
+      const prize = state.prizes.find(z => z.winnerId === id);
+      const msg = prize
+        ? `¿Borrar a ${p.name}? Ya ha ganado «${prizeInfo(prize).name}»; ese premio volverá a quedar sin sortear.`
+        : `¿Borrar a ${p.name}?`;
+      if (confirm(msg)) {
+        if (editingId === id) editingId = null;
+        mutate(s => {
+          s.players = s.players.filter(x => x.id !== id);
+          s.prizes.forEach(z => { if (z.winnerId === id) { z.winnerId = null; z.winnerName = null; } });
+        });
+      }
+      break;
+    }
   }
 }
 
@@ -147,10 +215,13 @@ async function drawNext() {
   if (!prize || !pool.length) return;
 
   const winner = weightedPick(pool);
+  const info = prizeInfo(prize);
+  const label = prizeLabel(prize);
+  editingId = null;
   drawing = true;
   render();
   try {
-    await animateDraw(pool.map(p => p.name), winner.name, prize.name);
+    await animateDraw(pool.map(p => p.name), winner.name, label, info.grand);
   } finally {
     drawing = false;
   }
@@ -159,20 +230,29 @@ async function drawNext() {
     z.winnerId = winner.id;
     z.winnerName = winner.name;
   });
-  celebrate(winner.name, prize.name);
+  celebrate(winner.name, label, info.grand);
+}
+
+/** Nombre visible del premio: «Caja para mazos 3/10» o «Tapete · Premio gordo». */
+function prizeLabel(z) {
+  const info = prizeInfo(z);
+  if (info.grand) return `${info.name} · Premio gordo`;
+  const n = state.prizes.filter(x => !prizeInfo(x).grand).indexOf(z) + 1;
+  return `${info.name} ${n}/${DECK_BOXES}`;
 }
 
 function resetDraw() {
   if (drawing || !state.prizes.some(z => z.winnerId)) return;
-  if (!confirm('¿Reiniciar el sorteo? Se borrarán los ganadores (los nombres de premios se mantienen).')) return;
+  if (!confirm('¿Reiniciar el sorteo? Se borrarán los ganadores; los participantes se mantienen.')) return;
   mutate(s => s.prizes.forEach(z => { z.winnerId = null; z.winnerName = null; }));
   setStage('', '', '');
 }
 
 function resetAll() {
   if (drawing) return;
-  if (!confirm('¿Borrar todo? Se eliminarán jugadores, participaciones, premios y ganadores.')) return;
-  mutate(s => { s.players = []; s.prizes = defaultPrizes(); });
+  if (!confirm('¿Borrar todo? Se eliminarán participantes y ganadores.')) return;
+  editingId = null;
+  mutate(s => { s.players = []; s.prizes = freshPrizes(); });
   setStage('', '', '');
 }
 
@@ -180,8 +260,9 @@ function resetAll() {
    animateDraw(names, winnerName, prizeName) -> Promise
    Muestra nombres pasando por el escenario y se detiene en el ganador. */
 
-function animateDraw(names, winnerName, prizeName) {
+function animateDraw(names, winnerName, prizeName, grand) {
   const stage = $('#stage');
+  stage.classList.toggle('is-grand', !!grand);
   const nameEl = $('#stage-name');
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -199,7 +280,7 @@ function animateDraw(names, winnerName, prizeName) {
       setTimeout(() => finish(), reduce ? 400 : 900);
       return;
     }
-    const steps = 26;
+    const steps = grand ? 40 : 26; // el premio gordo se hace esperar más
     let i = 0;
     let last = -1;
     const tick = () => {
@@ -228,27 +309,28 @@ function animateDraw(names, winnerName, prizeName) {
   });
 }
 
-function celebrate(winnerName, prizeName) {
+function celebrate(winnerName, prizeName, grand) {
   const stage = $('#stage');
-  setStage(prizeName, winnerName, '¡Enhorabuena!');
+  setStage(prizeName, winnerName, grand ? '¡Se lleva el premio gordo!' : '¡Enhorabuena!');
+  stage.classList.toggle('is-grand', !!grand);
   stage.classList.remove('is-revealed');
   void stage.offsetWidth;
   stage.classList.add('is-revealed');
-  sparkleBurst();
+  sparkleBurst(grand);
 }
 
 /** Estallido de chispas (solo presentación). Los elementos se eliminan solos. */
-function sparkleBurst() {
+function sparkleBurst(grand) {
   const host = $('#stage-burst');
   if (!host || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   host.replaceChildren();
   const colors = ['#f6eed2', '#5aa2e8', '#a78bc9', '#e8603f', '#4fb36b', '#f3d999', '#f3d999'];
-  const count = 36;
+  const count = grand ? 72 : 36;
   for (let i = 0; i < count; i++) {
     const s = document.createElement('span');
     s.className = 'spark' + (i % 3 === 0 ? ' spark-star' : '');
     const angle = (i / count) * Math.PI * 2 + Math.random() * 0.4;
-    const dist = 90 + Math.random() * 130;
+    const dist = (grand ? 120 : 90) + Math.random() * (grand ? 190 : 130);
     s.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
     s.style.setProperty('--dy', `${Math.sin(angle) * dist * 0.75}px`);
     s.style.setProperty('--c', colors[i % colors.length]);
@@ -257,7 +339,7 @@ function sparkleBurst() {
     s.addEventListener('animationend', () => s.remove(), { once: true });
     host.appendChild(s);
   }
-  setTimeout(() => host.replaceChildren(), 1800);
+  setTimeout(() => host.replaceChildren(), grand ? 2200 : 1800);
 }
 
 function setStage(prize, name, hint) {
@@ -290,18 +372,16 @@ function renderPlayers() {
   for (const p of sorted) {
     const node = tpl.content.firstElementChild.cloneNode(true);
     const t = total(p);
-    const hasPrize = won.has(p.id);
+    const prize = state.prizes.find(z => z.winnerId === p.id);
+    const hasPrize = !!prize;
     const prob = !hasPrize && poolSum > 0 ? t / poolSum : 0;
+    const editing = editingId === p.id;
 
     node.dataset.id = p.id;
     node.classList.toggle('has-prize', hasPrize);
+    node.classList.toggle('is-editing', editing);
     node.querySelector('.player-name').textContent = p.name;
-
-    const parts = [`${p.played} partida${p.played === 1 ? '' : 's'}`];
-    if (p.won) parts.push(`${p.won} victoria${p.won === 1 ? '' : 's'}`);
-    if (p.second) parts.push(`${p.second} 2.º`);
-    if (p.manual) parts.push(`ajuste ${p.manual > 0 ? '+' : ''}${p.manual}`);
-    node.querySelector('.player-stats').textContent = parts.join(' · ');
+    node.querySelector('.player-stats').textContent = hasPrize ? `Premio: ${prizeLabel(prize)}` : '';
 
     node.querySelector('.player-total').textContent = `${t} ${t === 1 ? 'participación' : 'participaciones'}`;
     node.querySelector('.player-prob').textContent = hasPrize
@@ -309,61 +389,54 @@ function renderPlayers() {
       : `${(prob * 100).toFixed(1).replace('.', ',')} %`;
     node.querySelector('.prob-bar > span').style.width = `${(prob * 100).toFixed(2)}%`;
 
-    node.querySelectorAll('button').forEach(b => { b.disabled = drawing; });
-    node.querySelector('[data-act="minus"]').disabled = drawing || t <= 0;
+    const form = node.querySelector('.player-edit');
+    form.hidden = !editing;
+    if (editing) {
+      form.querySelector('.edit-name').value = p.name;
+      form.querySelector('.edit-entries').value = t;
+    }
+
+    node.querySelectorAll('button, input').forEach(b => { b.disabled = drawing; });
     list.appendChild(node);
   }
 
   $('#players-empty').hidden = state.players.length > 0;
   $('#totals').textContent = state.players.length
-    ? `${state.players.length} jugador${state.players.length === 1 ? '' : 'es'} · ${grand} participaciones en total`
+    ? `${state.players.length} participante${state.players.length === 1 ? '' : 's'} · ${grand} participaciones en total`
     : '';
 }
 
 function renderPrizes() {
   const list = $('#prize-list');
   const next = nextPrize();
-  // Si el usuario está escribiendo un nombre de premio, no reconstruir la lista.
-  const active = document.activeElement;
-  if (active && active.classList.contains('prize-input') && list.contains(active)) {
-    list.querySelectorAll('li').forEach((li, i) => {
-      const z = state.prizes[i];
-      li.classList.toggle('is-next', z === next);
-      li.classList.toggle('is-won', !!z.winnerId);
-      li.querySelector('.prize-winner').textContent = z.winnerName || '';
-    });
-    return;
-  }
-
   list.replaceChildren();
   state.prizes.forEach((z, i) => {
+    const info = prizeInfo(z);
     const li = document.createElement('li');
     li.className = 'prize';
+    li.classList.toggle('is-grand', info.grand);
     li.classList.toggle('is-next', z === next);
     li.classList.toggle('is-won', !!z.winnerId);
 
     const num = document.createElement('span');
     num.className = 'prize-num';
-    num.textContent = i + 1;
+    num.textContent = info.grand ? '★' : i + 1;
 
-    const input = document.createElement('input');
-    input.className = 'prize-input';
-    input.type = 'text';
-    input.maxLength = 60;
-    input.value = z.name;
-    input.setAttribute('aria-label', `Nombre del premio ${i + 1}`);
-    input.disabled = drawing;
-    input.addEventListener('change', () => {
-      const v = input.value.trim() || `Premio ${i + 1}`;
-      if (v !== z.name) mutate(s => { s.prizes[i].name = v; });
-      else input.value = v;
-    });
+    const name = document.createElement('span');
+    name.className = 'prize-name';
+    name.textContent = info.name;
+    if (info.grand) {
+      const tag = document.createElement('span');
+      tag.className = 'prize-tag';
+      tag.textContent = 'Premio gordo';
+      name.append(' ', tag);
+    }
 
     const winner = document.createElement('span');
     winner.className = 'prize-winner';
     winner.textContent = z.winnerName || '';
 
-    li.append(num, input, winner);
+    li.append(num, name, winner);
     list.appendChild(li);
   });
 }
@@ -379,15 +452,18 @@ function renderControls() {
   btn.disabled = drawing || !next || !pool.length;
   if (drawing) btn.textContent = 'Sorteando…';
   else if (!next) btn.textContent = 'Sorteo completado';
-  else btn.textContent = `Sortear: ${next.name}`;
+  else btn.textContent = prizeInfo(next).grand
+    ? 'Sortear el premio gordo: Tapete'
+    : `Sortear: ${prizeLabel(next)}`;
+  btn.classList.toggle('is-grand', !!next && prizeInfo(next).grand);
 
   const hint = $('#stage-hint');
   if (!drawing && !$('#stage-name').textContent) {
     if (!next) hint.textContent = 'Todos los premios han sido repartidos.';
     else if (!pool.length) hint.textContent = state.players.length
-      ? 'No quedan jugadores con participaciones sin premio.'
-      : 'Añade jugadores para empezar.';
-    else hint.textContent = `${pool.length} jugador${pool.length === 1 ? '' : 'es'} en el bombo`;
+      ? 'No quedan participantes sin premio.'
+      : 'Añade participantes para empezar.';
+    else hint.textContent = `${pool.length} participante${pool.length === 1 ? '' : 's'} en el bombo`;
   }
 }
 
@@ -396,9 +472,27 @@ function renderControls() {
 $('#add-player-form').addEventListener('submit', e => {
   e.preventDefault();
   const input = $('#player-name');
-  addPlayer(input.value);
-  input.value = '';
+  const entries = $('#player-entries');
+  if (addPlayer(input.value, entries.value)) {
+    input.value = '';
+    entries.value = 1;
+  }
   input.focus();
+});
+
+$('#player-list').addEventListener('submit', e => {
+  const form = e.target.closest('.player-edit');
+  if (!form) return;
+  e.preventDefault();
+  const id = form.closest('.player').dataset.id;
+  updatePlayer(id, form.querySelector('.edit-name').value, form.querySelector('.edit-entries').value);
+});
+
+$('#player-list').addEventListener('keydown', e => {
+  if (e.key === 'Escape' && e.target.closest('.player-edit')) {
+    editingId = null;
+    render();
+  }
 });
 
 $('#player-list').addEventListener('click', e => {
